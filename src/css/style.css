@@ -88,7 +88,8 @@ address { font-style: normal; }
 .footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .site-footer .schedule-list li { border-color: rgba(255,255,255,.3); }
 .site-footer .schedule-list .time { color: #fff; }
-.site-footer h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+.site-footer h3 { font-size: 1.1rem; margin: 0 0 .5rem; }
 .tabs-ready .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tabs h4 { margin: .5rem 0 0; }
 .card h2 { font-size: 1.1rem; margin: 0 0 .5rem; color: var(--blue); }
+.hero .button + .button { margin-left: .5rem; }

@@ -1,10 +1,36 @@
 ---
 layout: layouts/base.njk
-title: Strona główna
+title: "Strona główna"
 permalink: /
 altUrl: /en/
+tabs: true
 ---
-<div class="container prose">
-  <h1>{{ site.name }}</h1>
-  <p>Ta strona jest w przygotowaniu.</p>
-</div>
+<section class="hero">
+  <div class="container">
+    <h1>{{ site.name }}</h1>
+    <p>{{ site.city }}</p>
+    <p class="hero-times"><strong>Msze niedzielne:</strong> {{ schedule.sunday.items | daySummary }}</p>
+    <p><a class="button" href="/msze-swiete/">Wszystkie godziny Mszy</a> <a class="button" href="/wspieraj/">Wspieraj parafię</a></p>
+  </div>
+</section>
+{% include "partials/schedule-box.njk" %}
+{% include "partials/tabs.njk" %}
+{% include "partials/latest-bulletin.njk" %}
+{% include "partials/news-cards.njk" %}
+<section class="section" aria-labelledby="events-heading">
+  <div class="container">
+    <h2 id="events-heading">Nadchodzące wydarzenia</h2>
+    {% set limitCount = 3 %}{% include "partials/events-list.njk" %}
+    <p><a href="/wydarzenia/">Wszystkie wydarzenia</a></p>
+  </div>
+</section>
+<section class="section" aria-labelledby="quick-heading">
+  <div class="container">
+    <h2 id="quick-heading">Szybkie linki</h2>
+    <ul class="quick-links">
+      {%- for link in quicklinks %}
+      <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

@@ -9,7 +9,7 @@
       { "day": "Niedziela", "dayEn": "Sunday", "time": "11:00 am", "note": "z udziałem dzieci", "noteEn": "with children", "check": "strony zespołów dziecięcych podają godzinę 11:15" },
       { "day": "Niedziela", "dayEn": "Sunday", "time": "1:00 pm", "note": "", "noteEn": "", "check": "" },
       { "day": "Niedziela", "dayEn": "Sunday", "time": "7:00 pm", "note": "z udziałem młodzieży", "noteEn": "with young people", "check": "" },
-      { "day": "Poniedziałek", "dayEn": "Monday", "time": "7:00 pm", "note": "po angielsku", "noteEn": "in English", "check": "obecna strona wymienia tę Mszę wśród niedzielnych; czy taka Msza jest i gdzie ją umieścić?" }
+      { "day": "Poniedziałek", "dayEn": "Monday", "time": "7:00 pm", "hideInSummary": true, "note": "po angielsku", "noteEn": "in English", "check": "obecna strona wymienia tę Mszę wśród niedzielnych; czy taka Msza jest i gdzie ją umieścić?" }
     ]
   },
   "weekday": {

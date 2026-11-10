@@ -1,1 +1,11 @@
-{# Filled in the content phase from src/_data/schedule.json #}
+{% from "partials/schedule-macros.njk" import scheduleGroup %}
+<section class="section" aria-labelledby="mass-box-heading">
+  <div class="container">
+    <h2 id="mass-box-heading">Msze Święte i spowiedź</h2>
+    <div class="card-grid">
+      <div class="card">{{ scheduleGroup(schedule.sunday, "pl", site.demo) }}</div>
+      <div class="card">{{ scheduleGroup(schedule.weekday, "pl", site.demo) }}{{ scheduleGroup(schedule.confession, "pl", site.demo) }}</div>
+    </div>
+    <p><a href="/msze-swiete/">Pełny rozkład Mszy i spowiedzi</a></p>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 {# One schedule group as a list. demo = site.demo; review notes show only in demo. #}
 {% macro scheduleGroup(group, lang, demo) -%}
-<h2>{{ group.titleEn if lang == "en" else group.title }}</h2>
+<h3>{{ group.titleEn if lang == "en" else group.title }}</h3>
 <ul class="schedule-list">
 {%- for item in group.items %}
   <li><span class="day">{{ item.dayEn if lang == "en" else item.day }}</span>
