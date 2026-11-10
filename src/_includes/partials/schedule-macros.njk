@@ -1,0 +1,15 @@
+{# One schedule group as a list. demo = site.demo; review notes show only in demo. #}
+{% macro scheduleGroup(group, lang, demo) -%}
+<h2>{{ group.titleEn if lang == "en" else group.title }}</h2>
+<ul class="schedule-list">
+{%- for item in group.items %}
+  <li><span class="day">{{ item.dayEn if lang == "en" else item.day }}</span>
+    {%- set time = (item.timeEn or item.time) if lang == "en" else item.time -%}
+    {%- if time %} <span class="time">{{ time }}</span>{% endif -%}
+    {%- set note = item.noteEn if lang == "en" else item.note -%}
+    {%- if note %} – {{ note }}{% endif -%}
+    {%- if demo and item.check %} <span class="do-sprawdzenia"><strong>do sprawdzenia:</strong> {{ item.check }}</span>{% endif -%}
+  </li>
+{%- endfor %}
+</ul>
+{%- endmacro %}

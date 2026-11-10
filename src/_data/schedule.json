@@ -1,4 +1,48 @@
 {
-  "_note": "Placeholder. Filled from content-seed.md in the content phase.",
-  "masses": []
+  "sunday": {
+    "title": "Msze Święte niedzielne",
+    "titleEn": "Sunday Masses",
+    "items": [
+      { "day": "Sobota", "dayEn": "Saturday", "time": "4:00 pm", "note": "po polsku (Msza wigilijna)", "noteEn": "in Polish (anticipated Mass)", "check": "" },
+      { "day": "Sobota", "dayEn": "Saturday", "time": "5:30 pm", "note": "po angielsku", "noteEn": "in English", "check": "" },
+      { "day": "Niedziela", "dayEn": "Sunday", "time": "9:00 am", "note": "", "noteEn": "", "check": "" },
+      { "day": "Niedziela", "dayEn": "Sunday", "time": "11:00 am", "note": "z udziałem dzieci", "noteEn": "with children", "check": "strony zespołów dziecięcych podają godzinę 11:15" },
+      { "day": "Niedziela", "dayEn": "Sunday", "time": "1:00 pm", "note": "", "noteEn": "", "check": "" },
+      { "day": "Niedziela", "dayEn": "Sunday", "time": "7:00 pm", "note": "z udziałem młodzieży", "noteEn": "with young people", "check": "" },
+      { "day": "Poniedziałek", "dayEn": "Monday", "time": "7:00 pm", "note": "po angielsku", "noteEn": "in English", "check": "obecna strona wymienia tę Mszę wśród niedzielnych; czy taka Msza jest i gdzie ją umieścić?" }
+    ]
+  },
+  "weekday": {
+    "title": "Msze Święte w tygodniu",
+    "titleEn": "Weekday Masses",
+    "items": [
+      { "day": "Poniedziałek–sobota", "dayEn": "Monday–Saturday", "time": "9:00 am", "note": "", "noteEn": "", "check": "" },
+      { "day": "Poniedziałek–piątek", "dayEn": "Monday–Friday", "time": "7:00 pm", "note": "", "noteEn": "", "check": "" }
+    ]
+  },
+  "confession": {
+    "title": "Spowiedź (Sakrament Pokuty)",
+    "titleEn": "Confession",
+    "items": [
+      { "day": "Codziennie", "dayEn": "Daily", "time": "pół godziny przed Mszą św.", "timeEn": "half an hour before Mass", "note": "", "noteEn": "", "check": "" },
+      { "day": "I piątek miesiąca", "dayEn": "First Friday of the month", "time": "od 6:00 pm", "timeEn": "from 6:00 pm", "note": "", "noteEn": "", "check": "" }
+    ]
+  },
+  "anointing": {
+    "title": "Namaszczenie chorych",
+    "titleEn": "Anointing of the Sick",
+    "items": [
+      { "day": "I piątek miesiąca", "dayEn": "First Friday of the month", "time": "", "note": "", "noteEn": "", "check": "" },
+      { "day": "W nagłych wypadkach", "dayEn": "In emergencies", "time": "o każdej porze", "timeEn": "at any time", "note": "", "noteEn": "", "check": "" }
+    ]
+  },
+  "office": {
+    "title": "Biuro parafialne",
+    "titleEn": "Parish office",
+    "items": [
+      { "day": "Poniedziałek–piątek", "dayEn": "Monday–Friday", "time": "10:00 am – 12:00 pm oraz 1:00 pm – 5:00 pm", "timeEn": "10:00 am – 12:00 pm and 1:00 pm – 5:00 pm", "note": "", "noteEn": "", "check": "" },
+      { "day": "Sobota", "dayEn": "Saturday", "time": "10:00 am – 2:00 pm", "note": "", "noteEn": "", "check": "strona biura podaje 10:00 am – 2:00 pm, strona Mszy 10:00 am – 12:00 pm" },
+      { "day": "W czasie wakacji", "dayEn": "During summer holidays", "time": "poniedziałek–piątek 10:00 am – 2:00 pm; wtorek nieczynne; sobota 10:00 am – 12:00 pm", "timeEn": "Monday–Friday 10:00 am – 2:00 pm; closed Tuesday; Saturday 10:00 am – 12:00 pm", "note": "", "noteEn": "", "check": "„poniedziałek–piątek” i „wtorek nieczynne” są sprzeczne; potwierdzić godziny wakacyjne" }
+    ]
+  }
 }

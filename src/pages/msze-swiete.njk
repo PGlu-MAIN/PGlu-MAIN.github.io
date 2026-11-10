@@ -1,0 +1,12 @@
+---
+layout: layouts/page.njk
+title: "Msze Święte i spowiedź"
+permalink: /msze-swiete/
+altUrl: /en/mass-times/
+---
+{% from "partials/schedule-macros.njk" import scheduleGroup %}
+{{ scheduleGroup(schedule.sunday, "pl", site.demo) }}
+{{ scheduleGroup(schedule.weekday, "pl", site.demo) }}
+{{ scheduleGroup(schedule.confession, "pl", site.demo) }}
+{{ scheduleGroup(schedule.anointing, "pl", site.demo) }}
+<p>Adres kościoła: {{ site.address }}.</p>
