@@ -24,7 +24,7 @@
 - Sample content: titles start with "PRZYKŁAD". Never present sample content as real.
 - Accessibility target: WCAG 2.2 AA.
 - Keep it simple: Eleventy + Nunjucks templates, one CSS file, small vanilla JS only
-  where needed (the homepage tabs). No React, no Tailwind, no build tools beyond Eleventy.
+  where needed (the homepage tabs, the phone menu). No React, no Tailwind, no build tools beyond Eleventy.
 - Commit to git at the end of every phase, following "Writing style" and "Commits"
   below. Never force-push.
 - Work only inside this folder.
@@ -105,7 +105,7 @@ src/
   files/bulletins/       PDFs
   images/                parish-owned photos only (placeholders: plain shapes)
   admin/                 index.html, config.yml, decap-cms.js
-  css/style.css   js/tabs.js
+  css/style.css   js/tabs.js   js/menu.js
 ```
 
 ## Sitemap
@@ -167,7 +167,7 @@ PL | EN switch in the header.
 - [x] 1 Skeleton
 - [x] 2 Parish content
 - [x] 3 Feature modules
-- [ ] 4 Design and accessibility
+- [x] 4 Design and accessibility
 - [ ] 5 Editing screen (/admin)
 - [ ] 6 Activation-ready (Actions workflow, CNAME, redirects, README, GO-LIVE)
 - [ ] 7 Go live
