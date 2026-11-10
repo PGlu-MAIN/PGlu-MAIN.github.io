@@ -17,5 +17,6 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
+  {% if tabs %}<script src="/js/tabs.js" defer></script>{% endif %}
 </body>
 </html>
