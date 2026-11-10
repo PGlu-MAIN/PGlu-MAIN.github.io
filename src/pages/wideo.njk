@@ -7,4 +7,5 @@ permalink: /wideo/
 {%- set embedUrl = site.videoPlaylistUrl | replace("www.youtube.com", "www.youtube-nocookie.com") -%}
 {%- set watchUrl = site.videoPlaylistUrl | replace("embed/videoseries", "playlist") -%}
 <iframe class="video-frame" src="{{ embedUrl }}" title="Playlista wideo parafii" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<p>Jeśli odtwarzacz się nie wyświetla (na przykład bez połączenia z internetem), <a href="{{ watchUrl }}" rel="noopener">otwórz playlistę na YouTube</a>.</p>
+<p>Jeśli odtwarzacz się nie wyświetla (na przykład bez połączenia z internetem), <a href="{{ watchUrl }}" rel="noopener">otwórz playlistę na YouTube</a>.
+  {% check %}playlista z poprzedniej strony parafii nie wyświetla się (odtwarzacz pokazuje „film niedostępny”); potwierdzić z parafią poprawny adres{% endcheck %}</p>
