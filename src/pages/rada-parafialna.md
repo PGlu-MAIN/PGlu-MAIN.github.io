@@ -3,4 +3,6 @@ layout: layouts/page.njk
 title: "Rada parafialna i finansowa"
 permalink: /rada-parafialna/
 ---
-Ta strona jest w przygotowaniu.
+- Frank Dmuchowski
+- Grażyna Modzelewska
+- Bogusława Kozakiewicz {% check %}nie podano funkcji członków rady ani jej pełnego składu{% endcheck %}

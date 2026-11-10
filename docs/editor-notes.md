@@ -23,3 +23,4 @@ module. Updated in the same commit as any change that affects editing.
 ## Change log for training
 <!-- One line per change that affects editors: date – area – what editors do differently. -->
 - 2026-11-10 – Schedule – Mass, confession, anointing and office hours are kept in one data file and shown on the Mass times page, the Contact page and the English pages; changing a time once changes it everywhere. Each entry has a Polish and an English wording.
+- 2026-11-10 – Pages – Sacrament, About, Pastors, Council, Catechesis and Polish School pages are Markdown files in the pages folder; each is edited as one text field with headings and lists.
