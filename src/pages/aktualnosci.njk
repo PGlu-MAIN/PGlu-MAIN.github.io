@@ -1,0 +1,12 @@
+---
+layout: layouts/page.njk
+title: "Aktualności"
+permalink: /aktualnosci/
+---
+{%- for item in collections.news | newest %}
+<article class="entry">
+  <h2>{{ item.data.title }}</h2>
+  <p class="meta">{{ item.date | polishDate }}</p>
+  {{ item.templateContent | safe }}
+</article>
+{%- endfor %}

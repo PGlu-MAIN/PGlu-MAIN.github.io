@@ -39,6 +39,31 @@ module. Updated in the same commit as any change that affects editing.
 - Common mistakes: forgetting to add the new week; wrong date.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
+### Biuletyn (bulletins)
+- Controls: the weekly bulletin archive.
+- Appears on: page Biuletyn (all entries, newest first) and the homepage block "Najnowszy biuletyn".
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Tytuł | Title of the bulletin | Biuletyn, 33. niedziela zwykła |
+  | Data | Sunday of the bulletin | 15 listopada 2026 |
+  | Plik PDF | The bulletin PDF, uploaded in the editor | biuletyn-2026-11-15.pdf |
+- Common mistakes: forgetting to upload the PDF (the link then leads nowhere); wrong date.
+- How to undo: restore the previous version from the site history, or delete the entry.
+
+### Aktualności (news)
+- Controls: news items.
+- Appears on: page Aktualności (all, newest first) and the three newest as cards on the homepage.
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Tytuł | Headline | Rekolekcje adwentowe |
+  | Data | Publication date | 9 listopada 2026 |
+  | Skrót | One or two sentences, shown on the homepage card | Zapowiedź rekolekcji. |
+  | Treść | Full text, shown on the Aktualności page | – |
+- Common mistakes: empty Skrót leaves an empty card; very long Skrót makes the card tall.
+- How to undo: restore the previous version from the site history, or delete the entry.
+
 ## Change log for training
 <!-- One line per change that affects editors: date – area – what editors do differently. -->
 - 2026-11-10 – Schedule – Mass, confession, anointing and office hours are kept in one data file and shown on the Mass times page, the Contact page and the English pages; changing a time once changes it everywhere. Each entry has a Polish and an English wording.
@@ -46,3 +71,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-10 – Groups – Each parish group is one Markdown file (name, order, meeting time, contact, description). Groups without a contact person or description carry a demo-only "do sprawdzenia" field.
 - 2026-11-10 – Sample content – Announcements, Mass intentions, bulletins (with PDF), news and events exist as sample entries whose titles start with "PRZYKŁAD". Editors replace or delete them before the site goes live.
 - 2026-11-10 – Announcements and intentions – A new entry per week; the newest by date is shown on the homepage tabs, older ones stay on the Ogłoszenia i intencje page.
+- 2026-11-10 – Bulletins and news – One entry per bulletin (with PDF) and per news item; the newest are shown on the homepage automatically.

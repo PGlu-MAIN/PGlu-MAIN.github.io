@@ -1,0 +1,15 @@
+<section class="section" aria-labelledby="news-heading">
+  <div class="container">
+    <h2 id="news-heading">Aktualności</h2>
+    <div class="card-grid">
+      {%- for item in collections.news | newest(3) %}
+      <article class="card">
+        <h3>{{ item.data.title }}</h3>
+        <p class="meta">{{ item.date | polishDate }}</p>
+        <p>{{ item.data.summary }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+    <p><a href="/aktualnosci/">Wszystkie aktualności</a></p>
+  </div>
+</section>

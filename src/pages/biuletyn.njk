@@ -1,0 +1,11 @@
+---
+layout: layouts/page.njk
+title: "Biuletyn"
+permalink: /biuletyn/
+---
+<p>Biuletyny parafialne, jeden na tydzień, od najnowszego.</p>
+<ul class="schedule-list">
+{%- for item in collections.bulletins | newest %}
+  <li><a href="{{ item.data.pdf }}">{{ item.data.title }}</a> <span class="meta">(PDF, {{ item.date | polishDate }})</span></li>
+{%- endfor %}
+</ul>
