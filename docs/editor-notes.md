@@ -64,6 +64,34 @@ module. Updated in the same commit as any change that affects editing.
 - Common mistakes: empty Skrót leaves an empty card; very long Skrót makes the card tall.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
+### Wydarzenia (events)
+- Controls: upcoming parish events.
+- Appears on: page Wydarzenia and the homepage block with upcoming events, soonest first.
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Tytuł | Name of the event | Rekolekcje adwentowe |
+  | Data | Day of the event | 6 grudnia 2026 |
+  | Godzina | Time, as free text | po Mszach św. |
+  | Miejsce | Place, as free text | kościół parafialny |
+- Common mistakes: wrong year in the date; expecting a past event to stay visible (events disappear after their date, after the next daily rebuild).
+- How to undo: restore the previous version from the site history; to bring back a past event, change its date.
+
+### Grupy parafialne (groups)
+- Controls: one card per parish group.
+- Appears on: page Grupy parafialne, ordered by Kolejność.
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Nazwa | Group name | Koło Biblijne |
+  | Kolejność | Number; smaller numbers come first | 1 |
+  | Opis | Short description | Studium Pisma Świętego. |
+  | Termin spotkań | When the group meets | soboty 11:00–1:00 |
+  | Kontakt | Contact person or e-mail | – |
+  | Uwaga do sprawdzenia | Note for reviewers; visible only in the demo | brak osoby kontaktowej |
+- Common mistakes: leaving Kontakt empty (the card then shows no contact); two groups with the same Kolejność.
+- How to undo: restore the previous version from the site history, or delete the entry.
+
 ## Change log for training
 <!-- One line per change that affects editors: date – area – what editors do differently. -->
 - 2026-11-10 – Schedule – Mass, confession, anointing and office hours are kept in one data file and shown on the Mass times page, the Contact page and the English pages; changing a time once changes it everywhere. Each entry has a Polish and an English wording.
@@ -72,3 +100,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-10 – Sample content – Announcements, Mass intentions, bulletins (with PDF), news and events exist as sample entries whose titles start with "PRZYKŁAD". Editors replace or delete them before the site goes live.
 - 2026-11-10 – Announcements and intentions – A new entry per week; the newest by date is shown on the homepage tabs, older ones stay on the Ogłoszenia i intencje page.
 - 2026-11-10 – Bulletins and news – One entry per bulletin (with PDF) and per news item; the newest are shown on the homepage automatically.
+- 2026-11-10 – Events and groups – Events are listed by date and drop off automatically after the day; groups appear as cards ordered by the Kolejność number.

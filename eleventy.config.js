@@ -19,6 +19,8 @@ export default function (eleventyConfig) {
     [...items].sort((a, b) => b.date - a.date).slice(0, n)
   );
 
+  eleventyConfig.addFilter("limit", (items, n) => items.slice(0, n));
+
   // Past events are dropped at build time, so the site must be rebuilt daily.
   eleventyConfig.addCollection("upcomingEvents", (api) => {
     const now = new Date();

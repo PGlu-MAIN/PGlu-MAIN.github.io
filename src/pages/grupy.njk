@@ -1,0 +1,16 @@
+---
+layout: layouts/page.njk
+title: "Grupy parafialne"
+permalink: /grupy/
+---
+<div class="card-grid">
+{%- for item in collections.groupsSorted %}
+  <article class="card">
+    <h2>{{ item.data.title }}</h2>
+    {{ item.templateContent | safe }}
+    {%- if item.data.meeting %}<p><strong>Spotkania:</strong> {{ item.data.meeting }}</p>{% endif %}
+    {%- if item.data.contact %}<p><strong>Kontakt:</strong> {{ item.data.contact }}</p>{% endif %}
+    {%- if site.demo and item.data.check %}<p><span class="do-sprawdzenia"><strong>do sprawdzenia:</strong> {{ item.data.check }}</span></p>{% endif %}
+  </article>
+{%- endfor %}
+</div>

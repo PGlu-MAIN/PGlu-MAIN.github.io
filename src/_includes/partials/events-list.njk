@@ -1,0 +1,14 @@
+{# Upcoming events only; past ones are dropped at build time. #}
+{%- set events = collections.upcomingEvents -%}
+{%- if events.length %}
+<ul class="schedule-list">
+{%- for item in events | limit(limitCount or 100) %}
+  <li><span class="day">{{ item.date | polishDate }}</span> <strong>{{ item.data.title }}</strong>
+    {%- if item.data.time %} – {{ item.data.time }}{% endif -%}
+    {%- if item.data.place %}, {{ item.data.place }}{% endif -%}
+  </li>
+{%- endfor %}
+</ul>
+{%- else %}
+<p>Brak zaplanowanych wydarzeń.</p>
+{%- endif %}
