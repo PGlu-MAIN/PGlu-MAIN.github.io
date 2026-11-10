@@ -10,7 +10,8 @@
     "phone": "Tel.",
     "email": "E-mail",
     "placeholder": "Ta strona jest w przygotowaniu.",
-    "toCheck": "do sprawdzenia"
+    "toCheck": "do sprawdzenia",
+    "menuButton": "Menu"
   },
   "en": {
     "skip": "Skip to content",
@@ -23,6 +24,7 @@
     "phone": "Phone",
     "email": "E-mail",
     "placeholder": "This page is under construction.",
-    "toCheck": "to be checked"
+    "toCheck": "to be checked",
+    "menuButton": "Menu"
   }
 }

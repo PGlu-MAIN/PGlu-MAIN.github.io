@@ -128,3 +128,21 @@ address { font-style: normal; }
   .site-header, .main-nav, .demo-banner, .hero-actions, .skip-link { display: none; }
   body { font-size: 12pt; }
 }
+
+/* Collapsible menu */
+.menu-toggle { cursor: pointer; padding: .75rem 0; font-weight: 700; color: #fff; list-style: none; min-height: 2.75rem; }
+.menu-toggle::-webkit-details-marker { display: none; }
+.menu-toggle::before { content: "☰ "; }
+.menu[open] > .menu-toggle::before { content: "✕ "; }
+@media (min-width: 60rem) {
+  .js-menu .menu-toggle { display: none; }
+}
+@media (max-width: 59.99rem) {
+  .main-nav ul { flex-direction: column; padding-bottom: .5rem; }
+  .main-nav a { padding-inline: 0; }
+}
+
+/* Header must wrap at 320px (WCAG 1.4.10 reflow) */
+.header-inner { flex-wrap: wrap; }
+.site-title { flex: 1 1 14rem; min-width: 0; }
+.lang-switch a, .lang-switch span { min-width: 2.75rem; }

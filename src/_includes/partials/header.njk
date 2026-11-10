@@ -20,13 +20,16 @@
     </nav>
   </div>
   <nav class="main-nav" aria-label="{{ t.menu }}">
-    <ul class="container">
-      {%- for item in navigation[lang] %}
-      <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-      {%- endfor %}
-      {%- if lang == "pl" %}
-      <li><a href="{{ site.readingsUrl }}" rel="noopener">{{ t.readings }}</a></li>
-      {%- endif %}
-    </ul>
+    <details class="menu" open>
+      <summary class="menu-toggle container">{{ t.menuButton }}</summary>
+      <ul class="container">
+        {%- for item in navigation[lang] %}
+        <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+        {%- if lang == "pl" %}
+        <li><a href="{{ site.readingsUrl }}" rel="noopener">{{ t.readings }}</a></li>
+        {%- endif %}
+      </ul>
+    </details>
   </nav>
 </header>
