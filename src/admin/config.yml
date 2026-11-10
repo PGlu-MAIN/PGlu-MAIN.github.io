@@ -1,0 +1,216 @@
+# Decap CMS configuration. Labels and hints are in Polish.
+# Local use (npm run dev): local_backend talks to decap-server on port 8081, no login.
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Editor login for the live site (Phase 7): replace the block above with the
+# DecapBridge backend block. Its values come from the DecapBridge dashboard.
+# backend:
+#   name: git-gateway
+#   repo: <organisation>/<organisation>.github.io
+#   branch: main
+#   (further DecapBridge values: base_url, auth_endpoint, gateway_url)
+
+local_backend: true
+
+locale: pl
+
+# File names without Polish letters or dashes: "przyklad-test", not "przykład-–-test".
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+site_url: /
+media_folder: src/images
+public_folder: /images
+editor:
+  preview: false
+
+collections:
+  - name: announcements
+    label: Ogłoszenia
+    label_singular: ogłoszenia na tydzień
+    description: "Ogłoszenia duszpasterskie. Najnowsze (według daty) widać na stronie głównej."
+    folder: src/announcements
+    extension: md
+    create: true
+    slug: "{{fields.date}}"
+    summary: "{{date}} – {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Tytuł, name: title, widget: string }
+      - &date { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - { label: Treść, name: body, widget: markdown, buttons: &body_buttons [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+
+  - name: intentions
+    label: Intencje mszalne
+    label_singular: intencje na tydzień
+    description: "Intencje mszalne na jeden tydzień. Najnowsze (według daty) widać na stronie głównej."
+    folder: src/intentions
+    extension: md
+    create: true
+    slug: "{{fields.date}}"
+    summary: "{{date}} – {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Tytuł, name: title, widget: string }
+      - *date
+      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [] }
+
+  - name: bulletins
+    label: Biuletyn
+    label_singular: biuletyn
+    description: "Jeden wpis na tydzień. Najnowszy widać na stronie głównej."
+    folder: src/bulletins
+    extension: md
+    create: true
+    slug: "{{fields.date}}"
+    summary: "{{date}} – {{title}}"
+    sortable_fields: [date, title]
+    media_folder: /src/files/bulletins
+    public_folder: /files/bulletins
+    fields:
+      - { label: Tytuł, name: title, widget: string }
+      - *date
+      - { label: Plik PDF, name: pdf, widget: file, allow_multiple: false, hint: "Wgraj plik PDF biuletynu." }
+
+  - name: news
+    label: Aktualności
+    label_singular: aktualność
+    description: "Trzy najnowsze aktualności widać na stronie głównej."
+    folder: src/news
+    extension: md
+    create: true
+    slug: "{{fields.date}}-{{slug}}"
+    summary: "{{date}} – {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Tytuł, name: title, widget: string }
+      - *date
+      - { label: Skrót, name: summary, widget: text, hint: "Jedno lub dwa zdania, widoczne na karcie na stronie głównej." }
+      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [] }
+
+  - name: events
+    label: Wydarzenia
+    label_singular: wydarzenie
+    description: "Wydarzenia znikają ze strony po upływie daty."
+    folder: src/events
+    extension: md
+    create: true
+    slug: "{{fields.date}}-{{slug}}"
+    summary: "{{date}} – {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Tytuł, name: title, widget: string }
+      - *date
+      - { label: Godzina, name: time, widget: string, required: false, hint: "Na przykład: po Mszy o 1:00 pm" }
+      - { label: Miejsce, name: place, widget: string, required: false, hint: "Na przykład: sala parafialna" }
+
+  - name: groups
+    label: Grupy parafialne
+    label_singular: grupę
+    description: "Każda grupa to jedna karta na stronie Grupy parafialne, w kolejności według numeru."
+    folder: src/groups
+    extension: md
+    create: true
+    slug: "{{slug}}"
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { label: Nazwa, name: title, widget: string }
+      - { label: Kolejność, name: order, widget: number, value_type: int, min: 1, hint: "Mniejsze numery są wyżej." }
+      - { label: Opis, name: body, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [] }
+      - { label: Termin spotkań, name: meeting, widget: string, required: false, hint: "Na przykład: soboty 11:00–1:00" }
+      - { label: Kontakt, name: contact, widget: string, required: false, hint: "Osoba kontaktowa, telefon lub e-mail." }
+      - { label: Uwaga do sprawdzenia, name: check, widget: string, required: false, hint: "Widoczna tylko w wersji demo." }
+
+  - name: pages
+    label: Strony
+    label_singular: stronę
+    description: "Strony z tekstem. Nowych stron nie dodaje się tutaj."
+    folder: src/pages
+    extension: md
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    fields:
+      - { label: Tytuł, name: title, widget: string }
+      - { label: Układ, name: layout, widget: hidden, default: layouts/page.njk }
+      - { label: Adres, name: permalink, widget: hidden }
+      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [] }
+
+  - name: settings
+    label: Ustawienia
+    description: "Dane parafii i godziny. Zmiana tutaj zmienia wszystkie strony, na których pojawiają się te dane."
+    files:
+      - name: site
+        label: Dane parafii
+        file: src/_data/site.json
+        fields:
+          - { label: Nazwa parafii, name: name, widget: string }
+          - { label: Nazwa parafii (po angielsku), name: nameEn, widget: string }
+          - { label: Miejscowość, name: city, widget: string }
+          - { label: Adres, name: address, widget: string }
+          - { label: Telefon, name: phone, widget: string }
+          - { label: Faks, name: fax, widget: string, required: false }
+          - { label: E-mail, name: email, widget: string }
+          - { label: Opieka duszpasterska, name: pastoralCare, widget: string }
+          - { label: Adres strony z czytaniami na dziś, name: readingsUrl, widget: string, hint: "Pełny adres, zaczynający się od https://" }
+          - { label: Adres formularza zapisu do parafii (PDF), name: registrationFormUrl, widget: string, required: false }
+          - { label: Adres playlisty wideo, name: videoPlaylistUrl, widget: string, hint: "Adres do osadzenia, w postaci https://www.youtube.com/embed/videoseries?list=..." }
+          - { label: Wersja demonstracyjna, name: demo, widget: hidden }
+          - { label: Media społecznościowe, name: social, widget: hidden }
+      - name: schedule
+        label: Godziny Mszy, spowiedzi i biura
+        file: src/_data/schedule.json
+        fields:
+          - label: Msze Święte niedzielne
+            name: sunday
+            widget: object
+            fields:
+              - { label: Nagłówek, name: title, widget: string }
+              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
+              - label: Pozycje
+                name: items
+                widget: list
+                summary: "{{fields.day}} {{fields.time}}"
+                fields: &schedule_items
+                  - { label: Dzień, name: day, widget: string, required: false, hint: "Na przykład: Niedziela" }
+                  - { label: Dzień (po angielsku), name: dayEn, widget: string, required: false }
+                  - { label: Godzina, name: time, widget: string, required: false, hint: "Na przykład: 9:00 am" }
+                  - { label: Godzina (po angielsku), name: timeEn, widget: string, required: false, hint: "Zostaw puste, jeśli taka sama jak po polsku" }
+                  - { label: Uwaga, name: note, widget: string, required: false, hint: "Na przykład: po polsku" }
+                  - { label: Uwaga (po angielsku), name: noteEn, widget: string, required: false }
+                  - { label: Uwaga do sprawdzenia, name: check, widget: string, required: false, hint: "Widoczna tylko w wersji demo" }
+                  - { label: Pomiń w skrócie na stronie głównej, name: hideInSummary, widget: boolean, required: false, default: false }
+          - label: Msze Święte w tygodniu
+            name: weekday
+            widget: object
+            fields:
+              - { label: Nagłówek, name: title, widget: string }
+              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
+              - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }
+          - label: Spowiedź
+            name: confession
+            widget: object
+            fields:
+              - { label: Nagłówek, name: title, widget: string }
+              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
+              - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }
+          - label: Namaszczenie chorych
+            name: anointing
+            widget: object
+            fields:
+              - { label: Nagłówek, name: title, widget: string }
+              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
+              - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }
+          - label: Biuro parafialne
+            name: office
+            widget: object
+            fields:
+              - { label: Nagłówek, name: title, widget: string }
+              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
+              - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }

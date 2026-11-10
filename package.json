@@ -5,10 +5,15 @@
   "type": "module",
   "description": "Website of Parafia Matki Bożej Częstochowskiej, Sterling Heights, MI",
   "scripts": {
-    "dev": "eleventy --serve --port=8080",
-    "build": "eleventy"
+    "dev": "node scripts/dev.mjs",
+    "build": "eleventy",
+    "predev": "node scripts/copy-decap.mjs",
+    "prebuild": "node scripts/copy-decap.mjs",
+    "decap:copy": "node scripts/copy-decap.mjs"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "decap-cms": "^3.17.3",
+    "decap-server": "^3.11.6"
   }
 }
