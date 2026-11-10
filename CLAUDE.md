@@ -79,11 +79,13 @@ the training guide from this file.
 ## Stack and commands
 - Node.js 20+ (decap-server needs 20+). Eleventy 3 (`@11ty/eleventy`).
 - `npm run dev`  → Eleventy dev server on http://localhost:8080 AND decap-server
-  (port 8081) together, so /admin works with no login.
+  (port 8081) together, so /admin works with no login. Eleventy restarts itself when
+  a content file is added or removed (its dev server misses new files otherwise).
 - `npm run build` → static site in `_site/`.
 - Decap CMS 3 at /admin. For offline use, install `decap-cms@3` and copy every
   non-.map file from `node_modules/decap-cms/dist/` into `src/admin/` (the main
-  `decap-cms.js` loads extra chunk files from the same folder). Test /admin with the
+  `decap-cms.js` loads extra chunk files from the same folder). `scripts/copy-decap.mjs`
+  does the copy before `dev` and `build`; the copies are git-ignored. Test /admin with the
   network off. Config: `src/admin/config.yml` with `local_backend: true`.
   Labels and hints in Polish.
 - Later, deploy: GitHub Actions → GitHub Pages (actions/upload-pages-artifact,
@@ -168,7 +170,7 @@ PL | EN switch in the header.
 - [x] 2 Parish content
 - [x] 3 Feature modules
 - [x] 4 Design and accessibility
-- [ ] 5 Editing screen (/admin)
+- [x] 5 Editing screen (/admin)
 - [ ] 6 Activation-ready (Actions workflow, CNAME, redirects, README, GO-LIVE)
 - [ ] 7 Go live
 - [ ] 8 Training module

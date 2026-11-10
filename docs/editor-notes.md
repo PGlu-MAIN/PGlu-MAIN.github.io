@@ -4,9 +4,14 @@ Reference for volunteer editors of the parish website. Source for the editor tra
 module. Updated in the same commit as any change that affects editing.
 
 ## How editing works
-- Editing screen: `/admin` on the website.
-- Changes become visible on the site a few minutes after publishing.
+- Editing screen: `/admin` on the website. Left menu sections: Ogłoszenia, Intencje mszalne, Biuletyn, Aktualności, Wydarzenia, Grupy parafialne, Strony, Ustawienia.
+- To change something: open the section, open the entry (or press the "＋" button for a new one), change the fields, press "Opublikuj", then "Opublikuj teraz".
+- Demo (offline) use: the button "Zaloguj się" opens the screen without a password. Live site: editors sign in with their own account.
+- Changes become visible on the site a few minutes after publishing (on the demo: within seconds).
 - Every change is kept in the site's history and can be undone.
+- Dates are picked from a calendar and shown as DD.MM.YYYY.
+- Text boxes ("Treść", "Opis") offer bold, italic, link, headings and lists only.
+- The yellow "do sprawdzenia" notes seen in the demo are written as `{% check %} ... {% endcheck %}` in page text; editing the page keeps them; they are removed before the site goes live.
 
 ## Collections in /admin
 <!-- One section per collection, added as each is built. Template:
@@ -92,6 +97,49 @@ module. Updated in the same commit as any change that affects editing.
 - Common mistakes: leaving Kontakt empty (the card then shows no contact); two groups with the same Kolejność.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
+### Strony (pages)
+- Controls: pages that consist of text: the six sacrament pages and Sakramenty, O nas, Duszpasterze i Siostry, Rada parafialna i finansowa, Katecheza, Szkoła Języka Polskiego.
+- Appears on: the page with the same name (address cannot be changed).
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Tytuł | Page heading | Bierzmowanie |
+  | Treść | The page text with headings, lists and links | – |
+- Not editable here: Msze Święte i spowiedź, Kontakt, Ogłoszenia i intencje, Biuletyn, Aktualności, Wydarzenia, Grupy parafialne, Wideo and Wspieraj parafię. Their content comes from the other sections.
+- Common mistakes: deleting a heading level so the page structure breaks (use "Nagłówki" instead of bold text for headings); pasting text with odd formatting from Word (paste as plain text).
+- How to undo: restore the previous version from the site history.
+
+### Ustawienia – Dane parafii (settings, site)
+- Controls: parish name, address, phone, fax, e-mail, pastoral care, the readings link, the registration form link and the video playlist address.
+- Appears on: footer, Kontakt, header and the pages that quote these data.
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Nazwa parafii / (po angielsku) | Parish name in both languages | – |
+  | Miejscowość | Town and state | Sterling Heights, MI |
+  | Adres | Street address | 3100 18 Mile Rd., Sterling Heights, MI 48314 |
+  | Telefon, Faks, E-mail | Contact details | (586) 977-7267 |
+  | Opieka duszpasterska | Order caring for the parish | Towarzystwo Chrystusowe |
+  | Adres strony z czytaniami na dziś | Full link starting with https:// | – |
+  | Adres formularza zapisu do parafii (PDF) | Full link to the PDF | – |
+  | Adres playlisty wideo | Embed link of the playlist | https://www.youtube.com/embed/videoseries?list=... |
+- Common mistakes: a link without https://; a playlist link copied from the browser address bar instead of the embed link.
+- How to undo: restore the previous version from the site history.
+
+### Ustawienia – Godziny Mszy, spowiedzi i biura (settings, schedule)
+- Controls: all Mass, confession, anointing and office hours, in Polish and English.
+- Appears on: homepage (hero summary and Mass box), Msze Święte i spowiedź, Kontakt, footer, English pages.
+- Fields: five groups (Msze Święte niedzielne, Msze Święte w tygodniu, Spowiedź, Namaszczenie chorych, Biuro parafialne). Each has a Nagłówek (Polish and English) and a list of Pozycje with:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Dzień / (po angielsku) | Day or days | Niedziela / Sunday |
+  | Godzina / (po angielsku) | Time; English only if different | 9:00 am |
+  | Uwaga / (po angielsku) | Short remark | po polsku / in Polish |
+  | Uwaga do sprawdzenia | Review note, visible only in the demo | – |
+  | Pomiń w skrócie na stronie głównej | Tick to leave the item out of the one-line summary on the homepage | – |
+- Common mistakes: changing the Polish time but not the English one; leaving "Dzień" empty.
+- How to undo: restore the previous version from the site history.
+
 ## Change log for training
 <!-- One line per change that affects editors: date – area – what editors do differently. -->
 - 2026-11-10 – Schedule – Mass, confession, anointing and office hours are kept in one data file and shown on the Mass times page, the Contact page and the English pages; changing a time once changes it everywhere. Each entry has a Polish and an English wording.
@@ -103,3 +151,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-10 – Events and groups – Events are listed by date and drop off automatically after the day; groups appear as cards ordered by the Kolejność number.
 - 2026-11-10 – Homepage – The homepage is assembled automatically from the schedule, newest announcements and intentions, newest bulletin, three newest news items and upcoming events; editors do not edit the homepage itself. Sunday Mass times in the top banner come from the schedule; an entry marked to hide in the summary is skipped there.
 - 2026-11-10 – Design – The hero picture on the homepage is a drawn placeholder (src/images/hero.svg). A parish-owned photo can replace it later; editors do not change it in /admin.
+- 2026-11-10 – Editing screen – /admin is available with all sections in Polish; page texts, settings and schedule are editable there too. Editors use "Opublikuj" → "Opublikuj teraz" to save.
