@@ -25,3 +25,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-10 – Schedule – Mass, confession, anointing and office hours are kept in one data file and shown on the Mass times page, the Contact page and the English pages; changing a time once changes it everywhere. Each entry has a Polish and an English wording.
 - 2026-11-10 – Pages – Sacrament, About, Pastors, Council, Catechesis and Polish School pages are Markdown files in the pages folder; each is edited as one text field with headings and lists.
 - 2026-11-10 – Groups – Each parish group is one Markdown file (name, order, meeting time, contact, description). Groups without a contact person or description carry a demo-only "do sprawdzenia" field.
+- 2026-11-10 – Sample content – Announcements, Mass intentions, bulletins (with PDF), news and events exist as sample entries whose titles start with "PRZYKŁAD". Editors replace or delete them before the site goes live.
