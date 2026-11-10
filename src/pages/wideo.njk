@@ -1,0 +1,10 @@
+---
+layout: layouts/page.njk
+title: "Wideo"
+permalink: /wideo/
+---
+{#- youtube-nocookie.com avoids setting cookies before the video is played. -#}
+{%- set embedUrl = site.videoPlaylistUrl | replace("www.youtube.com", "www.youtube-nocookie.com") -%}
+{%- set watchUrl = site.videoPlaylistUrl | replace("embed/videoseries", "playlist") -%}
+<iframe class="video-frame" src="{{ embedUrl }}" title="Playlista wideo parafii" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p>Jeśli odtwarzacz się nie wyświetla (na przykład bez połączenia z internetem), <a href="{{ watchUrl }}" rel="noopener">otwórz playlistę na YouTube</a>.</p>
