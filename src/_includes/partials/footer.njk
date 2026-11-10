@@ -1,0 +1,11 @@
+{%- set t = ui[lang or "pl"] -%}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-name">{{ site.name }}</p>
+    <address>
+      {{ site.address }}<br>
+      {{ t.phone }} <a href="tel:{{ site.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}">{{ site.phone }}</a><br>
+      {{ t.email }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </address>
+  </div>
+</footer>

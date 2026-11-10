@@ -1,0 +1,24 @@
+{
+  "pl": [
+    { "label": "Msze Święte i spowiedź", "url": "/msze-swiete/" },
+    { "label": "Ogłoszenia i intencje", "url": "/ogloszenia/" },
+    { "label": "Biuletyn", "url": "/biuletyn/" },
+    { "label": "Aktualności", "url": "/aktualnosci/" },
+    { "label": "Wydarzenia", "url": "/wydarzenia/" },
+    { "label": "Sakramenty", "url": "/sakramenty/" },
+    { "label": "O nas", "url": "/o-nas/" },
+    { "label": "Duszpasterze i Siostry", "url": "/duszpasterze/" },
+    { "label": "Grupy parafialne", "url": "/grupy/" },
+    { "label": "Katecheza", "url": "/katecheza/" },
+    { "label": "Szkoła Języka Polskiego", "url": "/szkola-polska/" },
+    { "label": "Rada parafialna i finansowa", "url": "/rada-parafialna/" },
+    { "label": "Wideo", "url": "/wideo/" },
+    { "label": "Wspieraj parafię", "url": "/wspieraj/" },
+    { "label": "Kontakt", "url": "/kontakt/" }
+  ],
+  "en": [
+    { "label": "Home", "url": "/en/" },
+    { "label": "Mass times", "url": "/en/mass-times/" },
+    { "label": "Contact", "url": "/en/contact/" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "parafia-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Website of Parafia Matki Bożej Częstochowskiej, Sterling Heights, MI",
+  "scripts": {
+    "dev": "eleventy --serve --port=8080",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

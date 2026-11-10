@@ -1,0 +1,21 @@
+{%- set lang = lang or "pl" -%}
+{%- set t = ui[lang] -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} – {% endif %}{{ site.name }}</title>
+  {% if site.demo %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t.skip }}</a>
+  {% if site.demo %}{% include "partials/demo-banner.njk" %}{% endif %}
+  {% include "partials/header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+</body>
+</html>

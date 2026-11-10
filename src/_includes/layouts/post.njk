@@ -1,0 +1,8 @@
+---
+layout: layouts/base.njk
+---
+<article class="container prose">
+  <h1>{{ title }}</h1>
+  {% if date %}<p class="meta"><time datetime="{{ date | htmlDateString }}">{{ date | htmlDateString }}</time></p>{% endif %}
+  {{ content | safe }}
+</article>

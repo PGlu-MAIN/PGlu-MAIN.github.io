@@ -1,0 +1,24 @@
+# Editor notes
+
+Reference for volunteer editors of the parish website. Source for the editor training
+module. Updated in the same commit as any change that affects editing.
+
+## How editing works
+- Editing screen: `/admin` on the website.
+- Changes become visible on the site a few minutes after publishing.
+- Every change is kept in the site's history and can be undone.
+
+## Collections in /admin
+<!-- One section per collection, added as each is built. Template:
+
+### <Polish label in /admin> (<collection name>)
+- Controls: what this changes on the site
+- Appears on: page(s) and position
+- Fields:
+  | Polish label | What to enter | Example |
+- Common mistakes:
+- How to undo:
+-->
+
+## Change log for training
+<!-- One line per change that affects editors: date – area – what editors do differently. -->
