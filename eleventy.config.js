@@ -10,6 +10,28 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/admin");
   eleventyConfig.addFilter("htmlDateString", (d) => new Date(d).toISOString().slice(0, 10));
 
+  const MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+  eleventyConfig.addFilter("polishDate", (d) => {
+    const x = new Date(d);
+    return `${x.getUTCDate()} ${MONTHS[x.getUTCMonth()]} ${x.getUTCFullYear()}`;
+  });
+  eleventyConfig.addFilter("newest", (items, n = items.length) =>
+    [...items].sort((a, b) => b.date - a.date).slice(0, n)
+  );
+
+  // Past events are dropped at build time, so the site must be rebuilt daily.
+  eleventyConfig.addCollection("upcomingEvents", (api) => {
+    const now = new Date();
+    const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    return api
+      .getFilteredByTag("events")
+      .filter((e) => e.date.getTime() >= today)
+      .sort((a, b) => a.date - b.date);
+  });
+  eleventyConfig.addCollection("groupsSorted", (api) =>
+    api.getFilteredByTag("groups").sort((a, b) => a.data.order - b.data.order)
+  );
+
   // The custom domain file is only shipped when the demo switch is off.
   if (site.demo === false) {
     eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
