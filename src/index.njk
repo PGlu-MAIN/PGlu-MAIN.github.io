@@ -8,9 +8,9 @@ tabs: true
 <section class="hero">
   <div class="container">
     <h1>{{ site.name }}</h1>
-    <p>{{ site.city }}</p>
+    <p class="hero-city">{{ site.city }}</p>
     <p class="hero-times"><strong>Msze niedzielne:</strong> {{ schedule.sunday.items | daySummary }}</p>
-    <p><a class="button" href="/msze-swiete/">Wszystkie godziny Mszy</a> <a class="button" href="/wspieraj/">Wspieraj parafię</a></p>
+    <p class="hero-actions"><a class="button" href="/msze-swiete/">Wszystkie godziny Mszy</a> <a class="button" href="/wspieraj/">Wspieraj parafię</a></p>
   </div>
 </section>
 {% include "partials/schedule-box.njk" %}

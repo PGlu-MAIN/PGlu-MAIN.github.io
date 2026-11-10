@@ -102,3 +102,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-10 – Bulletins and news – One entry per bulletin (with PDF) and per news item; the newest are shown on the homepage automatically.
 - 2026-11-10 – Events and groups – Events are listed by date and drop off automatically after the day; groups appear as cards ordered by the Kolejność number.
 - 2026-11-10 – Homepage – The homepage is assembled automatically from the schedule, newest announcements and intentions, newest bulletin, three newest news items and upcoming events; editors do not edit the homepage itself. Sunday Mass times in the top banner come from the schedule; an entry marked to hide in the summary is skipped there.
+- 2026-11-10 – Design – The hero picture on the homepage is a drawn placeholder (src/images/hero.svg). A parish-owned photo can replace it later; editors do not change it in /admin.
