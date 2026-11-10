@@ -165,7 +165,7 @@ PL | EN switch in the header.
 
 ## Phase status (update as phases finish)
 - [x] 1 Skeleton
-- [ ] 2 Parish content
+- [x] 2 Parish content
 - [ ] 3 Feature modules
 - [ ] 4 Design and accessibility
 - [ ] 5 Editing screen (/admin)
