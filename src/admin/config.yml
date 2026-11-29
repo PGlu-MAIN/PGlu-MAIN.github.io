@@ -143,7 +143,8 @@ collections:
           - { label: Opieka duszpasterska, name: pastoralCare, widget: string }
           - { label: Adres strony z czytaniami na dziś, name: readingsUrl, widget: string, hint: "Pełny adres, zaczynający się od https://" }
           - { label: Adres formularza zapisu do parafii (PDF), name: registrationFormUrl, widget: string, required: false }
-          - { label: Adres playlisty wideo, name: videoPlaylistUrl, widget: string, hint: "Adres do osadzenia, w postaci https://www.youtube.com/embed/videoseries?list=..." }
+          - { label: Adres kanału YouTube, name: youtubeChannelUrl, widget: string, hint: "Adres strony z transmisjami, na przykład https://www.youtube.com/@NazwaKanalu/streams" }
+          - { label: Identyfikator kanału YouTube, name: youtubeChannelId, widget: string, hint: "Zaczyna się od UC. Zmieniać tylko przy zmianie kanału." }
           - { label: Wersja demonstracyjna, name: demo, widget: hidden }
           - { label: Media społecznościowe, name: social, widget: hidden }
       - name: schedule
