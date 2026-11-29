@@ -48,6 +48,10 @@
     "url": "/wspieraj/"
   },
   {
+    "label": "Zapis do parafii",
+    "url": "/zapis-do-parafii/"
+  },
+  {
     "label": "Kontakt",
     "url": "/kontakt/"
   }

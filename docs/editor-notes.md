@@ -104,7 +104,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Ustawienia – Dane parafii (settings, site)
 - Controls: parish name, address, phone, e-mail, pastoral care, the readings link, the registration form and the YouTube channel.
-- Appears on: footer, Kontakt, header and the pages that quote these data.
+- Appears on: footer, Kontakt, Zapis do parafii, Wideo, header and the pages that quote these data.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -114,7 +114,7 @@ module. Updated in the same commit as any change that affects editing.
   | Telefon, E-mail | Contact details | (586) 977-7267 |
   | Opieka duszpasterska | Order caring for the parish | Towarzystwo Chrystusowe |
   | Adres strony z czytaniami na dziś | Full link starting with https:// | – |
-  | Adres formularza zapisu do parafii (PDF) | Full link to the PDF | – |
+  | Formularz zapisu do parafii (PDF) | The registration form file, uploaded in the editor; shown inside the page Zapis do parafii and offered for download | formularz-zapisu-do-parafii.pdf |
   | Adres kanału YouTube | Link to the channel's streams page, used for the button on the Wideo page | https://www.youtube.com/@OurLadyOfCzestochowaSterlingHt/streams |
   | Identyfikator kanału YouTube | Channel ID starting with UC; the Wideo page player uses it to show the channel's live streams. Change only if the parish moves to another channel | UCeKfQVUUGkRQCDYBaegh6Yw |
 - Common mistakes: a link without https://; changing the channel address without changing the channel ID (the player and the button then show different channels).
@@ -150,3 +150,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-29 – Language – The site is Polish only; the English pages and every English (po angielsku) field in Godziny and Dane parafii are removed.
 - 2026-11-29 – Aktualności – Mass intentions are no longer published. Announcements, events and news now share one page, Aktualności; in /admin their sections are named "Aktualności – ogłoszenia", "Aktualności – wiadomości" and "Aktualności – wydarzenia". The homepage shows the newest announcement instead of the two tabs.
 - 2026-11-29 – Video – The Wideo page shows the parish YouTube channel's live streams (newest first) and a button to the channel; the old playlist address is replaced by the channel address and channel ID.
+- 2026-11-29 – Registration form – The parish registration form (PDF) is hosted on the site and shown inside the new page Zapis do parafii (menu and quick links). It is replaced by uploading a new PDF in Dane parafii.

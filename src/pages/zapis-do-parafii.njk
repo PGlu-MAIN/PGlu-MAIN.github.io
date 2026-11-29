@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+title: "Zapis do parafii"
+permalink: /zapis-do-parafii/
+---
+<p>Osoby, które chcą należeć do parafii, prosimy o wypełnienie formularza zapisu.</p>
+<p class="form-actions"><a class="button" href="{{ site.registrationForm }}" download>Pobierz formularz (PDF)</a></p>
+{#- Phones that cannot show a PDF inside the page get the text and link inside <object> instead. -#}
+<object class="pdf-frame" data="{{ site.registrationForm }}" type="application/pdf" aria-label="Formularz zapisu do parafii (PDF)">
+  <p>Ta przeglądarka nie wyświetla plików PDF na stronie. <a href="{{ site.registrationForm }}">Otwórz formularz zapisu (PDF)</a>.</p>
+</object>
+<p>{% check %}jak złożyć wypełniony formularz: w biurze parafialnym, e-mailem, czy w inny sposób?{% endcheck %}</p>
+<p>Pytania: <a href="/kontakt/">biuro parafialne</a>, tel. {{ site.phone }}.</p>

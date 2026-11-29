@@ -142,7 +142,7 @@ collections:
           - { label: E-mail, name: email, widget: string }
           - { label: Opieka duszpasterska, name: pastoralCare, widget: string }
           - { label: Adres strony z czytaniami na dziś, name: readingsUrl, widget: string, hint: "Pełny adres, zaczynający się od https://" }
-          - { label: Adres formularza zapisu do parafii (PDF), name: registrationFormUrl, widget: string, required: false }
+          - { label: Formularz zapisu do parafii (PDF), name: registrationForm, widget: file, media_folder: /src/files, public_folder: /files, hint: "Plik PDF pokazywany na stronie Zapis do parafii. Wgraj nowy plik, aby go zastąpić." }
           - { label: Adres kanału YouTube, name: youtubeChannelUrl, widget: string, hint: "Adres strony z transmisjami, na przykład https://www.youtube.com/@NazwaKanalu/streams" }
           - { label: Identyfikator kanału YouTube, name: youtubeChannelId, widget: string, hint: "Zaczyna się od UC. Zmieniać tylko przy zmianie kanału." }
           - { label: Wersja demonstracyjna, name: demo, widget: hidden }
