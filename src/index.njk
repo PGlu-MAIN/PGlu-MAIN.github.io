@@ -2,7 +2,6 @@
 layout: layouts/base.njk
 title: "Strona główna"
 permalink: /
-tabs: true
 ---
 <section class="hero">
   <div class="container">
@@ -13,14 +12,14 @@ tabs: true
   </div>
 </section>
 {% include "partials/schedule-box.njk" %}
-{% include "partials/tabs.njk" %}
+{% include "partials/latest-announcement.njk" %}
 {% include "partials/latest-bulletin.njk" %}
 {% include "partials/news-cards.njk" %}
 <section class="section" aria-labelledby="events-heading">
   <div class="container">
     <h2 id="events-heading">Nadchodzące wydarzenia</h2>
     {% set limitCount = 3 %}{% include "partials/events-list.njk" %}
-    <p><a href="/wydarzenia/">Wszystkie wydarzenia</a></p>
+    <p><a href="/aktualnosci/#wydarzenia">Wszystkie wydarzenia</a></p>
   </div>
 </section>
 <section class="section" aria-labelledby="quick-heading">

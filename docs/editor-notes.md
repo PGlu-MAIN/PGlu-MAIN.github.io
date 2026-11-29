@@ -4,7 +4,7 @@ Reference for volunteer editors of the parish website. Source for the editor tra
 module. Updated in the same commit as any change that affects editing.
 
 ## How editing works
-- Editing screen: `/admin` on the website. Left menu sections: Ogłoszenia, Intencje mszalne, Biuletyn, Aktualności, Wydarzenia, Grupy parafialne, Strony, Ustawienia.
+- Editing screen: `/admin` on the website. Left menu sections: Aktualności – ogłoszenia, Aktualności – wiadomości, Aktualności – wydarzenia, Biuletyn, Grupy parafialne, Strony, Ustawienia.
 - To change something: open the section, open the entry (or press the "＋" button for a new one), change the fields, press "Opublikuj", then "Opublikuj teraz".
 - Demo (offline) use: the button "Zaloguj się" opens the screen without a password. Live site: editors sign in with their own account.
 - Changes become visible on the site a few minutes after publishing (on the demo: within seconds).
@@ -25,9 +25,9 @@ module. Updated in the same commit as any change that affects editing.
 - How to undo:
 -->
 
-### Ogłoszenia (announcements)
+### Aktualności – ogłoszenia (announcements)
 - Controls: the weekly parish announcements.
-- Appears on: homepage tab "Ogłoszenia" (newest entry only) and the page Ogłoszenia i intencje (all entries, newest first).
+- Appears on: homepage block "Ogłoszenia duszpasterskie" (newest entry only) and the top of the Aktualności page (newest in full, older ones folded under "Wcześniejsze ogłoszenia").
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -35,13 +35,6 @@ module. Updated in the same commit as any change that affects editing.
   | Data | Sunday the announcements are for | 15 listopada 2026 |
   | Treść | The announcements as a list | – punkt 1 |
 - Common mistakes: a wrong date makes an older entry appear as the newest; a sample title starting with "PRZYKŁAD" left on the live site.
-- How to undo: restore the previous version from the site history, or delete the entry.
-
-### Intencje mszalne (intentions)
-- Controls: Mass intentions for one week.
-- Appears on: homepage tab "Intencje mszalne" (newest entry only) and the page Ogłoszenia i intencje.
-- Fields: same as Ogłoszenia (Tytuł, Data, Treść); the list holds one line per Mass (day, time, intention).
-- Common mistakes: forgetting to add the new week; wrong date.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
 ### Biuletyn (bulletins)
@@ -56,9 +49,9 @@ module. Updated in the same commit as any change that affects editing.
 - Common mistakes: forgetting to upload the PDF (the link then leads nowhere); wrong date.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
-### Aktualności (news)
+### Aktualności – wiadomości (news)
 - Controls: news items.
-- Appears on: page Aktualności (all, newest first) and the three newest as cards on the homepage.
+- Appears on: the "Wiadomości" part of the Aktualności page (all, newest first) and the three newest as cards on the homepage.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -69,9 +62,9 @@ module. Updated in the same commit as any change that affects editing.
 - Common mistakes: empty Skrót leaves an empty card; very long Skrót makes the card tall.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
-### Wydarzenia (events)
+### Aktualności – wydarzenia (events)
 - Controls: upcoming parish events.
-- Appears on: page Wydarzenia and the homepage block with upcoming events, soonest first.
+- Appears on: the "Nadchodzące wydarzenia" part of the Aktualności page and the homepage block with upcoming events, soonest first.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -105,7 +98,7 @@ module. Updated in the same commit as any change that affects editing.
   | --- | --- | --- |
   | Tytuł | Page heading | Bierzmowanie |
   | Treść | The page text with headings, lists and links | – |
-- Not editable here: Msze Święte i spowiedź, Kontakt, Ogłoszenia i intencje, Biuletyn, Aktualności, Wydarzenia, Grupy parafialne, Wideo and Wspieraj parafię. Their content comes from the other sections.
+- Not editable here: Msze Święte i spowiedź, Kontakt, Aktualności, Biuletyn, Grupy parafialne, Wideo and Wspieraj parafię. Their content comes from the other sections.
 - Common mistakes: deleting a heading level so the page structure breaks (use "Nagłówki" instead of bold text for headings); pasting text with odd formatting from Word (paste as plain text).
 - How to undo: restore the previous version from the site history.
 
@@ -154,3 +147,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-10 – Editing screen – /admin is available with all sections in Polish; page texts, settings and schedule are editable there too. Editors use "Opublikuj" → "Opublikuj teraz" to save.
 - 2026-11-29 – Parish data – The fax number is no longer published; the Faks field is removed from Dane parafii.
 - 2026-11-29 – Language – The site is Polish only; the English pages and every English (po angielsku) field in Godziny and Dane parafii are removed.
+- 2026-11-29 – Aktualności – Mass intentions are no longer published. Announcements, events and news now share one page, Aktualności; in /admin their sections are named "Aktualności – ogłoszenia", "Aktualności – wiadomości" and "Aktualności – wydarzenia". The homepage shows the newest announcement instead of the two tabs.

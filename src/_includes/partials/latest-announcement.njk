@@ -1,0 +1,14 @@
+{%- set latest = collections.announcements | newest(1) -%}
+<section class="section" aria-labelledby="announcement-heading">
+  <div class="container">
+    <h2 id="announcement-heading">Ogłoszenia duszpasterskie</h2>
+    {%- for item in latest %}
+    <h3>{{ item.data.title }}</h3>
+    <p class="meta">{{ item.date | polishDate }}</p>
+    {{ item.templateContent | safe }}
+    {%- else %}
+    <p>Brak ogłoszeń.</p>
+    {%- endfor %}
+    <p><a href="/aktualnosci/#ogloszenia">Wcześniejsze ogłoszenia</a></p>
+  </div>
+</section>

@@ -97,13 +97,10 @@ main > .section:nth-of-type(even) { background: var(--blue-tint); }
 .schedule-list .time { font-weight: 700; color: var(--blue); }
 .timeline { padding-left: 1.2rem; }
 
-/* Homepage tabs */
-.tabs [role="tablist"] { display: flex; gap: .5rem; border-bottom: 3px solid var(--gold); flex-wrap: wrap; }
-.tabs [role="tab"] { font: inherit; font-weight: 700; padding: .7rem 1.1rem; min-height: 2.75rem; border: 1px solid var(--line); border-bottom: 0; background: #fff; color: var(--blue); cursor: pointer; border-radius: var(--radius) var(--radius) 0 0; }
-.tabs [role="tab"][aria-selected="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
-.tabs [role="tabpanel"] { padding: 1rem 0; }
-.tabs h4 { margin: .5rem 0 0; font-size: 1.1rem; }
-.tabs-ready .panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Earlier announcements (Aktualności page) */
+.earlier { border-bottom: 1px solid var(--line); padding-block: .5rem; }
+.earlier summary { cursor: pointer; font-weight: 700; color: var(--blue); min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.earlier[open] summary { margin-bottom: .5rem; }
 
 /* Video */
 .video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }

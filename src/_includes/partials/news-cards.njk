@@ -1,6 +1,6 @@
 <section class="section" aria-labelledby="news-heading">
   <div class="container">
-    <h2 id="news-heading">Aktualności</h2>
+    <h2 id="news-heading">Wiadomości</h2>
     <div class="card-grid">
       {%- for item in collections.news | newest(3) %}
       <article class="card">
@@ -10,6 +10,6 @@
       </article>
       {%- endfor %}
     </div>
-    <p><a href="/aktualnosci/">Wszystkie aktualności</a></p>
+    <p><a href="/aktualnosci/#wiadomosci">Wszystkie wiadomości</a></p>
   </div>
 </section>
