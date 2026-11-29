@@ -5,13 +5,11 @@ backend:
   name: git-gateway
   branch: main
 
-# Editor login for the live site (Phase 7): replace the block above with the
-# DecapBridge backend block. Its values come from the DecapBridge dashboard.
-# backend:
-#   name: git-gateway
-#   repo: <organisation>/<organisation>.github.io
-#   branch: main
-#   (further DecapBridge values: base_url, auth_endpoint, gateway_url)
+# Online editing (online demo and live site): replace the block above with the
+# backend block shown in the DecapBridge dashboard for this repository. The repo is
+# <github-user>/<github-user>.github.io for the online demo and moves to the parish
+# organisation before launch (only "repo" changes). On localhost, local_backend
+# below is used instead, so the offline demo keeps working without a login.
 
 local_backend: true
 
