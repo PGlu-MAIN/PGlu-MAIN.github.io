@@ -155,7 +155,6 @@ collections:
           - { label: Miejscowość, name: city, widget: string }
           - { label: Adres, name: address, widget: string }
           - { label: Telefon, name: phone, widget: string }
-          - { label: Faks, name: fax, widget: string, required: false }
           - { label: E-mail, name: email, widget: string }
           - { label: Opieka duszpasterska, name: pastoralCare, widget: string }
           - { label: Adres strony z czytaniami na dziś, name: readingsUrl, widget: string, hint: "Pełny adres, zaczynający się od https://" }

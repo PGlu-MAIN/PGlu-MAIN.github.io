@@ -110,7 +110,7 @@ module. Updated in the same commit as any change that affects editing.
 - How to undo: restore the previous version from the site history.
 
 ### Ustawienia – Dane parafii (settings, site)
-- Controls: parish name, address, phone, fax, e-mail, pastoral care, the readings link, the registration form link and the video playlist address.
+- Controls: parish name, address, phone, e-mail, pastoral care, the readings link, the registration form link and the video playlist address.
 - Appears on: footer, Kontakt, header and the pages that quote these data.
 - Fields:
   | Polish label | What to enter | Example |
@@ -118,7 +118,7 @@ module. Updated in the same commit as any change that affects editing.
   | Nazwa parafii / (po angielsku) | Parish name in both languages | – |
   | Miejscowość | Town and state | Sterling Heights, MI |
   | Adres | Street address | 3100 18 Mile Rd., Sterling Heights, MI 48314 |
-  | Telefon, Faks, E-mail | Contact details | (586) 977-7267 |
+  | Telefon, E-mail | Contact details | (586) 977-7267 |
   | Opieka duszpasterska | Order caring for the parish | Towarzystwo Chrystusowe |
   | Adres strony z czytaniami na dziś | Full link starting with https:// | – |
   | Adres formularza zapisu do parafii (PDF) | Full link to the PDF | – |
@@ -152,3 +152,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-10 – Homepage – The homepage is assembled automatically from the schedule, newest announcements and intentions, newest bulletin, three newest news items and upcoming events; editors do not edit the homepage itself. Sunday Mass times in the top banner come from the schedule; an entry marked to hide in the summary is skipped there.
 - 2026-11-10 – Design – The hero picture on the homepage is a drawn placeholder (src/images/hero.svg). A parish-owned photo can replace it later; editors do not change it in /admin.
 - 2026-11-10 – Editing screen – /admin is available with all sections in Polish; page texts, settings and schedule are editable there too. Editors use "Opublikuj" → "Opublikuj teraz" to save.
+- 2026-11-29 – Parish data – The fax number is no longer published; the Faks field is removed from Dane parafii.
