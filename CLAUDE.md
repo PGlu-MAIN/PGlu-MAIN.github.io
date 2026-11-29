@@ -19,12 +19,14 @@
   an optional Google Calendar embed, and plain outgoing links. No web fonts from CDNs,
   no analytics, no cookies, no tracking.
 - The site handles no payments, no logins and no personal data. Forms are links out.
-- Polish is the main language (lang="pl"). English pages live under /en/ (lang="en").
-  Keep Polish characters exact (ą ć ę ł ń ó ś ź ż „ ”). All files UTF-8.
+- The site is Polish only (lang="pl"); there are no English pages. English readers use
+  the "English" button, which translates the page in place with the browser's own
+  on-device translator (no outside service). Keep Polish characters exact
+  (ą ć ę ł ń ó ś ź ż „ ”). All files UTF-8.
 - Sample content: titles start with "PRZYKŁAD". Never present sample content as real.
 - Accessibility target: WCAG 2.2 AA.
 - Keep it simple: Eleventy + Nunjucks templates, one CSS file, small vanilla JS only
-  where needed (the homepage tabs, the phone menu). No React, no Tailwind, no build tools beyond Eleventy.
+  where needed (the phone menu, the English button). No React, no Tailwind, no build tools beyond Eleventy.
 - Commit to git at the end of every phase, following "Writing style" and "Commits"
   below. Never force-push.
 - Work only inside this folder.
@@ -88,10 +90,13 @@ the training guide from this file.
   does the copy before `dev` and `build`; the copies are git-ignored. Test /admin with the
   network off. Config: `src/admin/config.yml` with `local_backend: true`.
   Labels and hints in Polish.
-- Later, deploy: GitHub Actions → GitHub Pages (actions/upload-pages-artifact,
-  actions/deploy-pages). The repository will be named `<organisation>.github.io`, so
-  the site is served from the root: do not use a pathPrefix.
-- Later, editor login: DecapBridge. Keep its backend block commented in config.yml.
+- Deploy: `.github/workflows/deploy.yml` (GitHub Actions → GitHub Pages) builds on every
+  push to main and nightly, so past events drop off. The repository is named
+  `<owner>.github.io`, so the site is served from the root: do not use a pathPrefix.
+  The online demo starts under the project owner's personal GitHub account and is
+  transferred to a parish organisation before launch.
+- Online editor login: DecapBridge. Its backend block (from the DecapBridge dashboard)
+  replaces the placeholder backend in config.yml; local_backend keeps localhost working.
 
 ## Folder layout
 ```
@@ -99,25 +104,23 @@ src/
   _data/site.json        name, address, phone, email, social links, demo flag
   _data/schedule.json    Mass, confession, adoration and office hours
   _includes/layouts/     base.njk, page.njk, post.njk
-  _includes/partials/    header, footer, demo-banner, schedule-box, tabs
+  _includes/partials/    header, footer, demo-banner, schedule-box, translate, …
   index.njk              Polish homepage
-  en/                    English pages
   pages/                 static pages (markdown)
-  announcements/  intentions/  bulletins/  news/  events/  groups/   (one .md per entry)
-  files/bulletins/       PDFs
+  announcements/  bulletins/  news/  events/  groups/   (one .md per entry)
+  files/                 registration form PDF; files/bulletins/ bulletin PDFs
   images/                parish-owned photos only (placeholders: plain shapes)
   admin/                 index.html, config.yml, decap-cms.js
-  css/style.css   js/tabs.js   js/menu.js
+  css/style.css   js/menu.js   js/translate.js
 ```
 
 ## Sitemap
 Polish (main):
 - Strona główna `/`
 - Msze Święte i spowiedź `/msze-swiete/`
-- Ogłoszenia i intencje `/ogloszenia/`
 - Biuletyn `/biuletyn/`
-- Aktualności `/aktualnosci/`
-- Wydarzenia `/wydarzenia/`
+- Aktualności `/aktualnosci/`: Ogłoszenia (#ogloszenia), Nadchodzące wydarzenia
+  (#wydarzenia), Wiadomości (#wiadomosci). Mass intentions are not published.
 - Sakramenty `/sakramenty/` with one page each: `chrzest`, `bierzmowanie`,
   `eucharystia`, `pokuta`, `namaszczenie-chorych`, `malzenstwo`
 - O nas (historia) `/o-nas/`
@@ -128,31 +131,34 @@ Polish (main):
 - Rada parafialna i finansowa `/rada-parafialna/`
 - Wideo `/wideo/`
 - Wspieraj parafię `/wspieraj/` (placeholder: "wkrótce")
+- Zapis do parafii `/zapis-do-parafii/` (registration form PDF shown in the page)
 - Kontakt `/kontakt/`
 - Czytania na dziś: outgoing link only (menu or footer)
-English: Home `/en/`, Mass times `/en/mass-times/`, Contact `/en/contact/`.
-PL | EN switch in the header.
+No English pages; an "English" button in the header translates the page in place.
 
 ## Feature modules
 1. Mass and confession times: homepage box + full page, both from schedule.json.
-2. Announcements and Mass intentions: two keyboard-accessible tabs on the homepage
-   (WAI-ARIA tabs pattern); newest entry of each.
+2. Announcements: newest on the homepage; all on Aktualności, older ones folded.
 3. Bulletin archive: one entry per week (date, title, PDF), newest first; latest on homepage.
-4. News: three newest as cards on the homepage, full list page.
-5. Events: upcoming list; past events hidden at build time.
+4. News (Wiadomości): three newest as cards on the homepage, all on Aktualności.
+5. Events: upcoming list on the homepage and Aktualności; past events hidden at build time.
 6. Give: button to /wspieraj/ ("wkrótce"); no payment code.
-7. Video: embed the parish YouTube playlist (URL in content-seed.md); show a link
-   fallback when offline.
+7. Video: embed the parish YouTube channel's live-stream list (channel ID in site.json)
+   and a button to the channel's Streams page as the fallback.
 8. Groups: one card per group, name, short description, meeting time, contact.
 9. Daily readings: outgoing link; never copy readings into the site.
+10. Registration form: PDF hosted on the site, shown inside /zapis-do-parafii/ with a
+    download button and a link fallback.
+11. English button: in-place translation via the browser's Translator API; tip for the
+    browser's own Translate feature where unavailable.
 
 ## Design rules
 - Original design, calm and Marian: deep blue and warm gold accents on white,
   high contrast. System font stack, body text at least 18px, generous spacing.
 - Mobile first. One strong hero photo; no sliders or carousels.
-- Homepage order: hero with parish name and next Mass; Mass times box; tabs
-  (announcements / intentions); latest bulletin; news cards; upcoming events;
-  quick links (Sakramenty, Biuletyn, Kontakt, Wspieraj); footer with address,
+- Homepage order: hero with parish name and Sunday Masses; Mass times box; newest
+  announcement; latest bulletin; news cards; upcoming events; quick links
+  (Sakramenty, Biuletyn, Zapis do parafii, Kontakt, Wspieraj); footer with address,
   office hours, phone, email.
 - Icons: simple inline SVG drawn for this project.
 
@@ -172,5 +178,7 @@ PL | EN switch in the header.
 - [x] 4 Design and accessibility
 - [x] 5 Editing screen (/admin)
 - [ ] 6 Activation-ready (Actions workflow, CNAME, redirects, README, GO-LIVE)
+  - [x] Actions workflow (added early for the online demo)
+  - [ ] Online demo on GitHub Pages with DecapBridge login for the pastor
 - [ ] 7 Go live
 - [ ] 8 Training module
