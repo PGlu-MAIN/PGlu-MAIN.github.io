@@ -95,8 +95,10 @@ the training guide from this file.
   `<owner>.github.io`, so the site is served from the root: do not use a pathPrefix.
   The online demo starts under the project owner's personal GitHub account and is
   transferred to a parish organisation before launch.
-- Online editor login: DecapBridge. Its backend block (from the DecapBridge dashboard)
-  replaces the placeholder backend in config.yml; local_backend keeps localhost working.
+- Online editor login: DecapBridge (PKCE). Its backend block in config.yml points at
+  PGlu-MAIN/PGlu-MAIN.github.io; editors are invited by e-mail in the DecapBridge
+  dashboard. Commit messages record the editor's name, never the e-mail (public repo).
+  local_backend keeps localhost working without a login.
 
 ## Folder layout
 ```
@@ -164,6 +166,8 @@ No English pages; an "English" button in the header translates the page in place
 
 ## How to work
 - Start each phase by restating the goal and listing the files you will touch.
+- Editors save online straight to GitHub: run `git pull` before any change, and `git push`
+  after each commit so the online site updates.
 - After changes: run the build, open the affected pages, and report what changed
   and how to check it in the browser.
 - Before every commit: confirm the message follows "Commits", and that
