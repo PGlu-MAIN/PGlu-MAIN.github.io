@@ -6,7 +6,9 @@ module. Updated in the same commit as any change that affects editing.
 ## How editing works
 - Editing screen: `/admin` on the website. Left menu sections: Aktualności – ogłoszenia, Aktualności – wiadomości, Aktualności – wydarzenia, Biuletyn, Grupy parafialne, Strony, Ustawienia.
 - To change something: open the section, open the entry (or press the "＋" button for a new one), change the fields, press "Opublikuj", then "Opublikuj teraz".
-- Demo (offline) use: the button "Zaloguj się" opens the screen without a password. Live site: editors sign in with their own account.
+- Signing in online: each editor is invited by e-mail from the DecapBridge dashboard and sets up their own login; no GitHub account is needed. Sign-in details are never shared between editors.
+- Offline demo on the laptop: the button "Zaloguj się" opens the screen without a password.
+- Every saved change is recorded in the site history with the editor's name (never the e-mail).
 - Changes become visible on the site a few minutes after publishing (on the demo: within seconds).
 - Every change is kept in the site's history and can be undone.
 - Dates are picked from a calendar and shown as DD.MM.YYYY.
@@ -154,3 +156,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-29 – Registration form – The parish registration form (PDF) is hosted on the site and shown inside the new page Zapis do parafii (menu and quick links). It is replaced by uploading a new PDF in Dane parafii.
 - 2026-11-29 – Translation – An "English" button in the header translates the page in place in browsers that have a built-in translator (recent Chrome on computers); other browsers show a short tip for their own Translate feature. Editors write Polish only; nothing is translated by hand.
 - 2026-11-29 – Social media – The parish Facebook page is linked in the footer and on Kontakt; profiles are added or changed under Media społecznościowe in Dane parafii.
+- 2026-11-29 – Sign-in – Online editing of the demo (pglu-main.github.io/admin) works through DecapBridge; editors receive an e-mail invitation and use their own login.

@@ -1,16 +1,34 @@
 # Decap CMS configuration. Labels and hints are in Polish.
 # Local use (npm run dev): local_backend talks to decap-server on port 8081, no login.
 
+# Online editing: sign-in through DecapBridge (editors are invited by e-mail in the
+# DecapBridge dashboard; they need no GitHub account). Before launch the repository
+# moves to the parish organisation and only "repo" (and the DecapBridge site) changes.
 backend:
   name: git-gateway
+  repo: PGlu-MAIN/PGlu-MAIN.github.io
   branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/ec00c62a-300f-42ef-85cf-8e6f87d4f0ce/pkce
+  auth_token_endpoint: /sites/ec00c62a-300f-42ef-85cf-8e6f87d4f0ce/token
+  gateway_url: https://gateway.decapbridge.com
+  # The repository is public: the history records the editor's name, never the e-mail.
+  commit_messages:
+    create: "Content: add {{collection}} “{{slug}}” – {{author-name}} (via /admin)"
+    update: "Content: update {{collection}} “{{slug}}” – {{author-name}} (via /admin)"
+    delete: "Content: delete {{collection}} “{{slug}}” – {{author-name}} (via /admin)"
+    uploadMedia: "Content: upload “{{path}}” – {{author-name}} (via /admin)"
+    deleteMedia: "Content: delete “{{path}}” – {{author-name}} (via /admin)"
+    openAuthoring: "{{message}} – {{author-name}} (via /admin)"
 
-# Online editing (online demo and live site): replace the block above with the
-# backend block shown in the DecapBridge dashboard for this repository. The repo is
-# <github-user>/<github-user>.github.io for the online demo and moves to the parish
-# organisation before launch (only "repo" changes). On localhost, local_backend
-# below is used instead, so the offline demo keeps working without a login.
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
 
+# On localhost (npm run dev) local_backend is used instead: no login, files saved directly.
 local_backend: true
 
 locale: pl
