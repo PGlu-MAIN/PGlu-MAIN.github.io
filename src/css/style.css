@@ -121,6 +121,8 @@ main > .section:nth-of-type(even) { background: var(--blue-tint); }
 .footer-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .footer-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin: 0 0 .5rem; }
 address { font-style: normal; }
+.social-links { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.social-links a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
 
 @media (max-width: 40rem) {
   h1 { font-size: 1.8rem; }

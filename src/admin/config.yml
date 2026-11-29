@@ -144,7 +144,16 @@ collections:
           - { label: Adres kanału YouTube, name: youtubeChannelUrl, widget: string, hint: "Adres strony z transmisjami, na przykład https://www.youtube.com/@NazwaKanalu/streams" }
           - { label: Identyfikator kanału YouTube, name: youtubeChannelId, widget: string, hint: "Zaczyna się od UC. Zmieniać tylko przy zmianie kanału." }
           - { label: Wersja demonstracyjna, name: demo, widget: hidden }
-          - { label: Media społecznościowe, name: social, widget: hidden }
+          - label: Media społecznościowe
+            name: social
+            widget: list
+            required: false
+            summary: "{{fields.label}}"
+            hint: "Linki pokazywane w stopce i na stronie Kontakt."
+            fields:
+              - { label: Serwis, name: label, widget: string, hint: "Na przykład: Facebook" }
+              - { label: Tekst linku, name: text, widget: string, required: false, hint: "Na przykład: Parafia na Facebooku" }
+              - { label: Adres, name: url, widget: string, hint: "Pełny adres, zaczynający się od https://" }
       - name: schedule
         label: Godziny Mszy, spowiedzi i biura
         file: src/_data/schedule.json

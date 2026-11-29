@@ -10,5 +10,11 @@
   "youtubeChannelId": "UCeKfQVUUGkRQCDYBaegh6Yw",
   "pastoralCare": "Towarzystwo Chrystusowe",
   "readingsUrl": "https://bible.usccb.org/daily-bible-reading",
-  "social": []
+  "social": [
+    {
+      "label": "Facebook",
+      "text": "Parafia na Facebooku",
+      "url": "https://www.facebook.com/parisholc"
+    }
+  ]
 }

@@ -8,6 +8,13 @@
         {{ ui.phone }} <a href="tel:{{ site.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}">{{ site.phone }}</a><br>
         {{ ui.email }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </address>
+      {%- if site.social.length %}
+      <ul class="social-links">
+        {%- for link in site.social %}
+        <li><a href="{{ link.url }}" rel="noopener">{{ link.text or link.label }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
     </div>
     <div>
       {{ scheduleGroup(schedule.office, site.demo) }}
