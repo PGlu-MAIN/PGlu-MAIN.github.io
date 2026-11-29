@@ -1,0 +1,17 @@
+{# English button. Hidden until src/js/translate.js runs; translate="no" keeps its own text Polish/English as written. #}
+<div class="translate" translate="no">
+  <button type="button" class="translate-button" data-translate-button lang="en" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span class="translate-label">English</span>
+  </button>
+  <div id="translate-tip" class="translate-tip" lang="en" hidden>
+    <p><strong>Read this page in English</strong></p>
+    <p>Your browser can translate it for you:</p>
+    <ul>
+      <li><strong>Chrome or Edge:</strong> use the translate icon in the address bar, or the menu (⋮ / …) and choose Translate.</li>
+      <li><strong>Safari (iPhone, iPad, Mac):</strong> tap the page settings button (aA) in the address bar and choose Translate to English.</li>
+      <li><strong>Firefox:</strong> use the translate icon in the address bar.</li>
+    </ul>
+  </div>
+  <p id="translate-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</div>
