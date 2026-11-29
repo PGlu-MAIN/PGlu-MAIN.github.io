@@ -1,30 +1,13 @@
 {
-  "pl": {
-    "skip": "Przejdź do treści",
-    "menu": "Menu główne",
-    "home": "Strona główna",
-    "demoBanner": "DEMO – PRZYKŁADOWA STRONA",
-    "langSwitch": "Wersja językowa",
-    "readings": "Czytania na dziś",
-    "address": "Adres",
-    "phone": "Tel.",
-    "email": "E-mail",
-    "placeholder": "Ta strona jest w przygotowaniu.",
-    "toCheck": "do sprawdzenia",
-    "menuButton": "Menu"
-  },
-  "en": {
-    "skip": "Skip to content",
-    "menu": "Main menu",
-    "home": "Home",
-    "demoBanner": "DEMO – PRZYKŁADOWA STRONA",
-    "langSwitch": "Language",
-    "readings": "Daily readings",
-    "address": "Address",
-    "phone": "Phone",
-    "email": "E-mail",
-    "placeholder": "This page is under construction.",
-    "toCheck": "to be checked",
-    "menuButton": "Menu"
-  }
+  "skip": "Przejdź do treści",
+  "menu": "Menu główne",
+  "home": "Strona główna",
+  "demoBanner": "DEMO – PRZYKŁADOWA STRONA",
+  "readings": "Czytania na dziś",
+  "address": "Adres",
+  "phone": "Tel.",
+  "email": "E-mail",
+  "placeholder": "Ta strona jest w przygotowaniu.",
+  "toCheck": "do sprawdzenia",
+  "menuButton": "Menu"
 }

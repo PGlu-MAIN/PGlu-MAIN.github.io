@@ -1,17 +1,16 @@
 {% from "partials/schedule-macros.njk" import scheduleGroup %}
-{%- set t = ui[lang or "pl"] -%}
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
       <p class="footer-name">{{ site.name }}</p>
       <address>
         {{ site.address }}<br>
-        {{ t.phone }} <a href="tel:{{ site.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}">{{ site.phone }}</a><br>
-        {{ t.email }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {{ ui.phone }} <a href="tel:{{ site.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}">{{ site.phone }}</a><br>
+        {{ ui.email }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </address>
     </div>
     <div>
-      {{ scheduleGroup(schedule.office, lang or "pl", site.demo) }}
+      {{ scheduleGroup(schedule.office, site.demo) }}
     </div>
   </div>
 </footer>

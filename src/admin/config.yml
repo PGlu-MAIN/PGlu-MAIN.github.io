@@ -151,7 +151,6 @@ collections:
         file: src/_data/site.json
         fields:
           - { label: Nazwa parafii, name: name, widget: string }
-          - { label: Nazwa parafii (po angielsku), name: nameEn, widget: string }
           - { label: Miejscowość, name: city, widget: string }
           - { label: Adres, name: address, widget: string }
           - { label: Telefon, name: phone, widget: string }
@@ -171,18 +170,14 @@ collections:
             widget: object
             fields:
               - { label: Nagłówek, name: title, widget: string }
-              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
               - label: Pozycje
                 name: items
                 widget: list
                 summary: "{{fields.day}} {{fields.time}}"
                 fields: &schedule_items
                   - { label: Dzień, name: day, widget: string, required: false, hint: "Na przykład: Niedziela" }
-                  - { label: Dzień (po angielsku), name: dayEn, widget: string, required: false }
                   - { label: Godzina, name: time, widget: string, required: false, hint: "Na przykład: 9:00 am" }
-                  - { label: Godzina (po angielsku), name: timeEn, widget: string, required: false, hint: "Zostaw puste, jeśli taka sama jak po polsku" }
                   - { label: Uwaga, name: note, widget: string, required: false, hint: "Na przykład: po polsku" }
-                  - { label: Uwaga (po angielsku), name: noteEn, widget: string, required: false }
                   - { label: Uwaga do sprawdzenia, name: check, widget: string, required: false, hint: "Widoczna tylko w wersji demo" }
                   - { label: Pomiń w skrócie na stronie głównej, name: hideInSummary, widget: boolean, required: false, default: false }
           - label: Msze Święte w tygodniu
@@ -190,26 +185,22 @@ collections:
             widget: object
             fields:
               - { label: Nagłówek, name: title, widget: string }
-              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
               - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }
           - label: Spowiedź
             name: confession
             widget: object
             fields:
               - { label: Nagłówek, name: title, widget: string }
-              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
               - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }
           - label: Namaszczenie chorych
             name: anointing
             widget: object
             fields:
               - { label: Nagłówek, name: title, widget: string }
-              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
               - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }
           - label: Biuro parafialne
             name: office
             widget: object
             fields:
               - { label: Nagłówek, name: title, widget: string }
-              - { label: Nagłówek (po angielsku), name: titleEn, widget: string }
               - { label: Pozycje, name: items, widget: list, summary: "{{fields.day}} {{fields.time}}", fields: *schedule_items }

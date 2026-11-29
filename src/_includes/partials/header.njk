@@ -1,34 +1,21 @@
-{%- set lang = lang or "pl" -%}
-{%- set t = ui[lang] -%}
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-title" href="{% if lang == 'en' %}/en/{% else %}/{% endif %}">
+    <a class="site-title" href="/">
       <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="8" fill="#e0b13c"/><rect x="17" y="7" width="6" height="26" fill="#12306b"/><rect x="10" y="14" width="20" height="6" fill="#12306b"/></svg>
       <span class="site-title-text">
-        <span class="site-title-main">{% if lang == "en" %}{{ site.nameEn }}{% else %}{{ site.name }}{% endif %}</span>
+        <span class="site-title-main">{{ site.name }}</span>
         <span class="site-title-sub">{{ site.city }}</span>
       </span>
     </a>
-    <nav class="lang-switch" aria-label="{{ t.langSwitch }}">
-      {% if lang == "en" %}
-        <a href="{{ altUrl or '/' }}" lang="pl" hreflang="pl">PL</a>
-        <span aria-current="true">EN</span>
-      {% else %}
-        <span aria-current="true">PL</span>
-        <a href="{{ altUrl or '/en/' }}" lang="en" hreflang="en">EN</a>
-      {% endif %}
-    </nav>
   </div>
-  <nav class="main-nav" aria-label="{{ t.menu }}">
+  <nav class="main-nav" aria-label="{{ ui.menu }}">
     <details class="menu" open>
-      <summary class="menu-toggle container">{{ t.menuButton }}</summary>
+      <summary class="menu-toggle container">{{ ui.menuButton }}</summary>
       <ul class="container">
-        {%- for item in navigation[lang] %}
+        {%- for item in navigation %}
         <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {%- endfor %}
-        {%- if lang == "pl" %}
-        <li><a href="{{ site.readingsUrl }}" rel="noopener">{{ t.readings }}</a></li>
-        {%- endif %}
+        <li><a href="{{ site.readingsUrl }}" rel="noopener">{{ ui.readings }}</a></li>
       </ul>
     </details>
   </nav>

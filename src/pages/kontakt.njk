@@ -2,7 +2,6 @@
 layout: layouts/page.njk
 title: "Kontakt"
 permalink: /kontakt/
-altUrl: /en/contact/
 ---
 {% from "partials/schedule-macros.njk" import scheduleGroup %}
 <h2>Adres i dane kontaktowe</h2>
@@ -13,7 +12,7 @@ altUrl: /en/contact/
   E-mail <a href="mailto:{{ site.email }}">{{ site.email }}</a>
 </address>
 <p>Opiekę duszpasterską sprawuje {{ site.pastoralCare }}.</p>
-{{ scheduleGroup(schedule.office, "pl", site.demo) }}
+{{ scheduleGroup(schedule.office, site.demo) }}
 <h2>Zapis do parafii</h2>
 <p>Formularz zapisu do parafii (PDF) jest dostępny na dotychczasowej stronie parafii:
   <a href="{{ site.registrationFormUrl }}" rel="noopener">formularz zapisu</a>.
