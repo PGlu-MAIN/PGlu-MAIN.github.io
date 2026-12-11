@@ -48,6 +48,7 @@ module. Updated in the same commit as any change that affects editing.
   | Tytuł | Title of the bulletin | Biuletyn, 33. niedziela zwykła |
   | Data | Sunday of the bulletin | 15 listopada 2026 |
   | Plik PDF | The bulletin PDF, uploaded in the editor | biuletyn-2026-11-15.pdf |
+- Large PDFs (over 1.5 MB) are shrunk automatically when the site is published; the uploaded original is kept. Saving the PDF as "minimum size" / "Reduce File Size" before uploading is still best.
 - Common mistakes: forgetting to upload the PDF (the link then leads nowhere); wrong date.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
@@ -157,3 +158,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-29 – Translation – An "English" button in the header translates the page in place in browsers that have a built-in translator (recent Chrome on computers); other browsers show a short tip for their own Translate feature. Editors write Polish only; nothing is translated by hand.
 - 2026-11-29 – Social media – The parish Facebook page is linked in the footer and on Kontakt; profiles are added or changed under Media społecznościowe in Dane parafii.
 - 2026-11-29 – Sign-in – Online editing of the demo (pglu-main.github.io/admin) works through DecapBridge; editors receive an e-mail invitation and use their own login.
+- 2026-12-11 – Bulletins – Large bulletin PDFs are shrunk automatically when the site is published (images at 150 dpi); visitors download the small version.

@@ -27,7 +27,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # "npm run build" also copies the Decap CMS files into src/admin/ (prebuild).
+      # Ghostscript shrinks large PDFs after the build (scripts/compress-pdfs.mjs).
+      - run: command -v gs || (sudo apt-get update -q && sudo apt-get install -y -q ghostscript)
+      # Shrunk PDFs are reused, so each upload is processed only once.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: site-cache-${{ hashFiles('src/files/**/*.pdf', 'src/images/**') }}
+          restore-keys: site-cache-
+      # "npm run build" also copies the Decap CMS files (prebuild) and shrinks PDFs (postbuild).
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

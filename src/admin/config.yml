@@ -108,7 +108,7 @@ collections:
     fields:
       - { label: Tytuł, name: title, widget: string }
       - *date
-      - { label: Plik PDF, name: pdf, widget: file, allow_multiple: false, hint: "Wgraj plik PDF biuletynu." }
+      - { label: Plik PDF, name: pdf, widget: file, allow_multiple: false, hint: "Wgraj plik PDF biuletynu. Duże pliki są przy publikacji automatycznie zmniejszane; najlepiej jednak zapisywać PDF jako „rozmiar minimalny”." }
 
   - name: groups
     label: Grupy parafialne

@@ -9,7 +9,8 @@
     "build": "eleventy",
     "predev": "node scripts/copy-decap.mjs",
     "prebuild": "node scripts/copy-decap.mjs",
-    "decap:copy": "node scripts/copy-decap.mjs"
+    "decap:copy": "node scripts/copy-decap.mjs",
+    "postbuild": "node scripts/compress-pdfs.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
