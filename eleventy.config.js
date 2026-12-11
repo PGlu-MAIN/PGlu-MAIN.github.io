@@ -55,16 +55,21 @@ export default function (eleventyConfig) {
     [...items].sort((a, b) => b.date - a.date).slice(0, n)
   );
 
-  // "Sobota 4:00 pm, 5:30 pm; Niedziela 9:00 am, ..." – items with "hideInSummary" are skipped.
-  eleventyConfig.addFilter("daySummary", (items) => {
+  // Groups schedule items by consecutive day: [{ day: "Sobota", times: ["4:00 pm", "5:30 pm"] }, …].
+  // Items with "hideInSummary" are skipped (used for the homepage summary).
+  const dayGroups = (items) => {
     const days = [];
     for (const item of items.filter((i) => !i.hideInSummary)) {
       const last = days[days.length - 1];
       if (last && last.day === item.day) last.times.push(item.time);
       else days.push({ day: item.day, times: [item.time] });
     }
-    return days.map((d) => `${d.day} ${d.times.join(", ")}`).join("; ");
-  });
+    return days;
+  };
+  eleventyConfig.addFilter("dayGroups", dayGroups);
+  eleventyConfig.addFilter("daySummary", (items) =>
+    dayGroups(items).map((d) => `${d.day} ${d.times.join(", ")}`).join("; ")
+  );
   eleventyConfig.addFilter("limit", (items, n) => items.slice(0, n));
 
   // Past events are dropped at build time, so the site must be rebuilt daily.

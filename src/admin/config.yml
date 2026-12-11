@@ -157,7 +157,7 @@ collections:
         label: Strona główna – zdjęcie
         file: src/_data/home.json
         fields:
-          - { label: Zdjęcie na górze strony głównej, name: heroImage, widget: image, required: false, choose_url: false, hint: "Najlepiej szerokie zdjęcie (poziome). Nazwa parafii i godziny Mszy są wyświetlane na ciemnym panelu po lewej stronie zdjęcia. Bez zdjęcia pokazuje się rysunek kościoła." }
+          - { label: Zdjęcie na górze strony głównej, name: heroImage, widget: image, required: false, choose_url: false, hint: "Najlepiej szerokie zdjęcie (poziome). Na komputerze zdjęcie jest obok ciemnego panelu z nazwą parafii i godzinami Mszy (środek zdjęcia zawsze widoczny); na telefonie panel leży na zdjęciu. Bez zdjęcia pokazuje się rysunek kościoła." }
           - { label: Opis zdjęcia, name: heroAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
           - label: Kadrowanie
             name: heroPosition

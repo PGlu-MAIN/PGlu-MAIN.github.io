@@ -115,7 +115,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Ustawienia – Strona główna – zdjęcie (settings, home)
 - Controls: the large photo at the top of the homepage.
-- Appears on: homepage, behind the parish name and Sunday Mass times (the text sits on a dark panel on the left).
+- Appears on: homepage top. On computers the photo fills the area right of the dark panel with the parish name and Sunday Masses, so the middle of the photo is never covered; on phones the panel lies over the photo.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -180,3 +180,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-29 – Sign-in – Online editing of the demo (pglu-main.github.io/admin) works through DecapBridge; editors receive an e-mail invitation and use their own login.
 - 2026-12-11 – Bulletins – Large bulletin PDFs are shrunk automatically when the site is published (images at 150 dpi); visitors download the small version.
 - 2026-12-11 – Photos – Photo fields added: homepage photo (Ustawienia – Strona główna – zdjęcie), news photo, group photo, photo under a page title, and a picture button in every text box. Photos are resized automatically for fast loading.
+- 2026-12-11 – Homepage – Sunday Mass times on the homepage are a list, one line per day; on computers the homepage photo sits beside the text panel instead of behind it.

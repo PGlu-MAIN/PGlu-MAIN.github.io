@@ -11,7 +11,12 @@ permalink: /
    <div class="hero-text">
     <h1>{{ site.name }}</h1>
     <p class="hero-city">{{ site.city }}</p>
-    <p class="hero-times"><strong>Msze niedzielne:</strong> {{ schedule.sunday.items | daySummary }}</p>
+    <h2 class="hero-times-title">Msze niedzielne</h2>
+    <ul class="hero-times">
+      {%- for d in schedule.sunday.items | dayGroups %}
+      <li><span class="hero-day">{{ d.day }}</span> {{ d.times | join(", ") }}</li>
+      {%- endfor %}
+    </ul>
     <p class="hero-actions"><a class="button" href="/msze-swiete/">Wszystkie godziny Mszy</a> <a class="button" href="/wspieraj/">Wspieraj parafię</a></p>
    </div>
   </div>
