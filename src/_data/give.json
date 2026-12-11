@@ -1,0 +1,8 @@
+{
+  "intro": "Dziękujemy za każdą ofiarę na rzecz parafii. Ofiary przyjmuje serwis Pushpay; strona parafii nie zbiera żadnych danych płatniczych.",
+  "onlineUrl": "https://pushpay.com/g/parisholc",
+  "textCode": "OLOC",
+  "textNumber": "(833) 921-6904",
+  "qrImage": "/images/pushpay-qr.jpg",
+  "qrAlt": "Kod QR prowadzący do strony ofiar parafii w serwisie Pushpay"
+}

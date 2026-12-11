@@ -151,7 +151,7 @@ collections:
 
   - name: settings
     label: Ustawienia
-    description: "Zdjęcie strony głównej, dane parafii i godziny. Zmiana tutaj zmienia wszystkie strony, na których pojawiają się te dane."
+    description: "Zdjęcie strony głównej, ofiary, dane parafii i godziny. Zmiana tutaj zmienia wszystkie strony, na których pojawiają się te dane."
     files:
       - name: home
         label: Strona główna – zdjęcie
@@ -172,6 +172,16 @@ collections:
               - { label: Prawa strona, value: right }
               - { label: Góra, value: top }
               - { label: Dół, value: bottom }
+      - name: give
+        label: Wspieraj parafię – ofiary
+        file: src/_data/give.json
+        fields:
+          - { label: Tekst na górze strony, name: intro, widget: text }
+          - { label: Adres strony ofiar online, name: onlineUrl, widget: string, hint: "Pełny adres, zaczynający się od https:// (np. https://pushpay.com/g/parisholc)" }
+          - { label: Kod SMS, name: textCode, widget: string, hint: "Słowo, które wpisuje się w SMS-ie (np. OLOC)" }
+          - { label: Numer SMS, name: textNumber, widget: string, hint: "Numer w USA, np. (833) 921-6904" }
+          - { label: Kod QR, name: qrImage, widget: image, choose_url: false, hint: "Obraz kodu QR otrzymany z Pushpay. Po wgraniu nowego kodu zeskanuj go telefonem ze strony, aby sprawdzić, że otwiera właściwą stronę ofiar." }
+          - { label: Opis kodu QR, name: qrAlt, widget: string, hint: "Dla osób niewidomych, np. „Kod QR prowadzący do strony ofiar parafii w serwisie Pushpay”" }
       - name: site
         label: Dane parafii
         file: src/_data/site.json

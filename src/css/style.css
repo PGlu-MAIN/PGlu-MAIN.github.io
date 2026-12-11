@@ -158,6 +158,17 @@ main > .section:nth-of-type(even) { background: var(--blue-tint); }
 .page-tabs a:hover { background: var(--blue); color: #fff; }
 .council { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
 
+/* Wspieraj parafię: three ways to give */
+.lead { font-size: 1.1rem; }
+.give-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 1.5rem; }
+.give-option { display: flex; flex-direction: column; }
+.give-option h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.give-option .meta { margin-top: auto; padding-top: .5rem; overflow-wrap: anywhere; }
+.give-code { font-size: 1.15rem; letter-spacing: .08em; }
+.give-number { white-space: nowrap; }
+.give-option picture { display: block; }
+.give-qr-image { display: block; width: 100%; max-width: 12rem; height: auto; margin: .75rem auto 0; border: 0; border-radius: 0; }
+
 /* Video */
 .video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 

@@ -3,4 +3,26 @@ layout: layouts/page.njk
 title: "Wspieraj parafię"
 permalink: /wspieraj/
 ---
-<p>Wkrótce.</p>
+{#- Giving goes through Pushpay; this site only links to it and takes no payments.
+    The SMS link assumes a US number (+1). -#}
+{%- set smsDigits = give.textNumber | replace("(", "") | replace(")", "") | replace(" ", "") | replace("-", "") -%}
+<p class="lead">{{ give.intro }}</p>
+<div class="give-grid">
+  <section class="card give-option" aria-labelledby="give-online">
+    <h2 id="give-online">Ofiara online</h2>
+    <p>Strona ofiar parafii w serwisie Pushpay.</p>
+    <p><a class="button" href="{{ give.onlineUrl }}" rel="noopener">Przekaż ofiarę online</a></p>
+    <p class="meta">{{ give.onlineUrl | replace("https://", "") }}</p>
+  </section>
+  <section class="card give-option" aria-labelledby="give-sms">
+    <h2 id="give-sms">SMS</h2>
+    <p>Wyślij SMS o treści <strong class="give-code">{{ give.textCode }}</strong> na numer <strong class="give-number">{{ give.textNumber }}</strong>.</p>
+    <p><a class="button" href="sms:+1{{ smsDigits }}?&amp;body={{ give.textCode | urlencode }}">Napisz SMS</a></p>
+    <p class="meta">Przycisk działa na telefonie.</p>
+  </section>
+  <section class="card give-option" aria-labelledby="give-qr">
+    <h2 id="give-qr">Kod QR</h2>
+    <p>Zeskanuj kod aparatem telefonu, aby otworzyć stronę ofiar.</p>
+    <img class="give-qr-image" src="{{ give.qrImage }}" alt="{{ give.qrAlt }}" sizes="12rem">
+  </section>
+</div>

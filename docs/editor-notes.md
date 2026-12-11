@@ -126,6 +126,21 @@ module. Updated in the same commit as any change that affects editing.
 - Common mistakes: a tall (portrait) photo, which is cropped heavily; leaving Opis zdjęcia empty.
 - How to undo: choose the previous photo again under "Zmień zdjęcie" (uploaded photos stay in Multimedia), or restore the previous version from the site history.
 
+### Ustawienia – Wspieraj parafię – ofiary (settings, give)
+- Controls: the Wspieraj parafię page: online giving, Text to Give and the QR code. Giving itself happens on Pushpay; the parish site takes no payments.
+- Appears on: page Wspieraj parafię (also reached from the homepage button and quick link).
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Tekst na górze strony | One or two sentences of thanks or explanation | Dziękujemy za każdą ofiarę na rzecz parafii. |
+  | Adres strony ofiar online | The Pushpay giving link | https://pushpay.com/g/parisholc |
+  | Kod SMS | The keyword for Text to Give | OLOC |
+  | Numer SMS | The Text to Give number | (833) 921-6904 |
+  | Kod QR | The QR image from Pushpay | pushpay-qr.jpg |
+  | Opis kodu QR | What the QR code does, for blind visitors | Kod QR prowadzący do strony ofiar parafii w serwisie Pushpay |
+- Common mistakes: uploading a QR code for a different page; a giving link without https://. After changing the QR code, scan it from the live page with a phone to confirm it opens the parish's Pushpay page.
+- How to undo: restore the previous version from the site history; the earlier QR image stays in Multimedia.
+
 ### Ustawienia – Dane parafii (settings, site)
 - Controls: parish name, address, phone, e-mail, pastoral care, the readings link, the registration form and the YouTube channel.
 - Appears on: footer, Kontakt, Zapis do parafii, Wideo, header and the pages that quote these data.
@@ -186,3 +201,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Homepage – Below the photo banner the homepage shows only the three newest news cards and the quick links; Mass times, announcements, the bulletin and events are on their own pages.
 - 2026-12-11 – Naming – "Wiadomości" is now called "Aktualności" everywhere: the homepage heading, the news part of the Aktualności page and the /admin section (listed first).
 - 2026-12-11 – Groups – The parish council (Rada parafialna i finansowa) moved onto the Grupy parafialne page, reached by a tab at the top; its separate page and menu item are removed. Its text is still edited under Strony.
+- 2026-12-11 – Giving – The Wspieraj parafię page shows online giving (Pushpay), Text to Give and a QR code; the details are edited under Ustawienia – Wspieraj parafię – ofiary.
