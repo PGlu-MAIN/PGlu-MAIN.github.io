@@ -129,15 +129,15 @@ Polish (main):
 - Msze Święte i spowiedź `/msze-swiete/`
 - Biuletyn `/biuletyn/`
 - Aktualności `/aktualnosci/`: Ogłoszenia (#ogloszenia), Nadchodzące wydarzenia
-  (#wydarzenia), Wiadomości (#wiadomosci). Mass intentions are not published.
+  (#wydarzenia), Aktualności (#aktualnosci, the news items). Mass intentions are not published.
 - Sakramenty `/sakramenty/` with one page each: `chrzest`, `bierzmowanie`,
   `eucharystia`, `pokuta`, `namaszczenie-chorych`, `malzenstwo`
 - O nas (historia) `/o-nas/`
 - Duszpasterze i Siostry `/duszpasterze/`
-- Grupy parafialne `/grupy/`
+- Grupy parafialne `/grupy/`, with tabs "Grupy" (#grupy) and "Rada parafialna i finansowa"
+  (#rada); the council text is the Strony entry rada-parafialna.md (permalink: false)
 - Katecheza `/katecheza/`
 - Szkoła Języka Polskiego `/szkola-polska/`
-- Rada parafialna i finansowa `/rada-parafialna/`
 - Wideo `/wideo/`
 - Wspieraj parafię `/wspieraj/` (placeholder: "wkrótce")
 - Zapis do parafii `/zapis-do-parafii/` (registration form PDF shown in the page)
@@ -147,10 +147,10 @@ No English pages; an "English" button in the header translates the page in place
 
 ## Feature modules
 1. Mass and confession times: homepage box + full page, both from schedule.json.
-2. Announcements: newest on the homepage; all on Aktualności, older ones folded.
-3. Bulletin archive: one entry per week (date, title, PDF), newest first; latest on homepage.
-4. News (Wiadomości): three newest as cards on the homepage, all on Aktualności.
-5. Events: upcoming list on the homepage and Aktualności; past events hidden at build time.
+2. Announcements: all on Aktualności, newest in full, older ones folded.
+3. Bulletin archive: one entry per week (date, title, PDF), newest first.
+4. News ("Aktualności"): three newest as cards on the homepage, all on Aktualności.
+5. Events: upcoming list on Aktualności; past events hidden at build time.
 6. Give: button to /wspieraj/ ("wkrótce"); no payment code.
 7. Video: embed the parish YouTube channel's live-stream list (channel ID in site.json)
    and a button to the channel's Streams page as the fallback.
@@ -169,10 +169,9 @@ No English pages; an "English" button in the header translates the page in place
   high contrast. System font stack, body text at least 18px, generous spacing.
 - Mobile first. One strong hero photo (editable; drawn placeholder when empty); no
   sliders or carousels.
-- Homepage order: hero with parish name and Sunday Masses; Mass times box; newest
-  announcement; latest bulletin; news cards; upcoming events; quick links
-  (Sakramenty, Biuletyn, Zapis do parafii, Kontakt, Wspieraj); footer with address,
-  office hours, phone, email.
+- Homepage order: hero with parish name and Sunday Masses (one line per day); the three
+  newest news cards ("Aktualności"); quick links (Sakramenty, Biuletyn, Zapis do parafii,
+  Kontakt, Wspieraj); footer with address, office hours, phone, email.
 - Icons: simple inline SVG drawn for this project.
 
 ## How to work
