@@ -101,6 +101,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Strony (pages)
 - Controls: pages that consist of text: the six sacrament pages and Sakramenty, O nas, Duszpasterze i Siostry, Rada parafialna i finansowa, Katecheza, Szkoła Języka Polskiego.
+- "Rada parafialna i finansowa" has no page of its own: its text appears on the Grupy parafialne page, under the tab "Rada parafialna i finansowa".
 - Appears on: the page with the same name (address cannot be changed).
 - Fields:
   | Polish label | What to enter | Example |
@@ -184,3 +185,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Homepage – On computers the text panel sits near the left edge and the banner is shorter, so more of a panoramic photo shows; Kadrowanie gained "Lekko w lewo" and "Lekko w prawo".
 - 2026-12-11 – Homepage – Below the photo banner the homepage shows only the three newest news cards and the quick links; Mass times, announcements, the bulletin and events are on their own pages.
 - 2026-12-11 – Naming – "Wiadomości" is now called "Aktualności" everywhere: the homepage heading, the news part of the Aktualności page and the /admin section (listed first).
+- 2026-12-11 – Groups – The parish council (Rada parafialna i finansowa) moved onto the Grupy parafialne page, reached by a tab at the top; its separate page and menu item are removed. Its text is still edited under Strony.

@@ -3,13 +3,20 @@ layout: layouts/page.njk
 title: "Grupy parafialne"
 permalink: /grupy/
 ---
+{#- The council text is the page "Rada parafialna i finansowa" in /admin → Strony; it has no page of its own. -#}
+<nav class="page-tabs" aria-label="Części tej strony">
+  <a href="#grupy">Grupy</a>
+  <a href="#rada">Rada parafialna i finansowa</a>
+</nav>
+
+<h2 id="grupy" class="visually-hidden">Grupy</h2>
 <div class="card-grid">
 {%- for item in collections.groupsSorted %}
   <article class="card">
     {%- if item.data.image %}
     <img class="card-photo" src="{{ item.data.image }}" alt="{{ item.data.imageAlt }}" sizes="(min-width: 60rem) 22rem, 100vw">
     {%- endif %}
-    <h2>{{ item.data.title }}</h2>
+    <h3>{{ item.data.title }}</h3>
     {{ item.templateContent | safe }}
     {%- if item.data.meeting %}<p><strong>Spotkania:</strong> {{ item.data.meeting }}</p>{% endif %}
     {%- if item.data.contact %}<p><strong>Kontakt:</strong> {{ item.data.contact }}</p>{% endif %}
@@ -17,3 +24,15 @@ permalink: /grupy/
   </article>
 {%- endfor %}
 </div>
+
+{%- for item in collections.all %}
+{%- if item.inputPath == "./src/pages/rada-parafialna.md" %}
+<section class="council" aria-labelledby="rada">
+  <h2 id="rada">{{ item.data.title }}</h2>
+  {%- if item.data.image %}
+  <img class="page-photo" src="{{ item.data.image }}" alt="{{ item.data.imageAlt }}" sizes="(min-width: 54rem) 48rem, 100vw">
+  {%- endif %}
+  {{ item.templateContent | safe }}
+</section>
+{%- endif %}
+{%- endfor %}

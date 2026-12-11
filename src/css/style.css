@@ -152,6 +152,12 @@ main > .section:nth-of-type(even) { background: var(--blue-tint); }
 .pdf-frame { display: block; width: 100%; height: min(85vh, 70rem); min-height: 28rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 .form-actions { margin-block: 1rem; }
 
+/* Section tabs at the top of a page (links to parts of the same page) */
+.page-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; border-bottom: 3px solid var(--gold); }
+.page-tabs a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1rem; font-weight: 700; text-decoration: none; color: var(--blue); background: var(--blue-tint); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+.page-tabs a:hover { background: var(--blue); color: #fff; }
+.council { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+
 /* Video */
 .video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 

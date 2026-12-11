@@ -1,7 +1,7 @@
 ---
 layout: layouts/page.njk
 title: "Rada parafialna i finansowa"
-permalink: /rada-parafialna/
+permalink: false
 ---
 - Frank Dmuchowski
 - Grażyna Modzelewska
