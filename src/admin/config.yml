@@ -163,9 +163,11 @@ collections:
             name: heroPosition
             widget: select
             default: center
-            hint: "Która część zdjęcia ma być zawsze widoczna, gdy ekran jest wąski (telefon)."
+            hint: "Która część zdjęcia ma być widoczna, gdy całe zdjęcie się nie mieści (na komputerze i na telefonie). „Lekko w lewo” pokazuje więcej lewej strony zdjęcia."
             options:
               - { label: Środek, value: center }
+              - { label: Lekko w lewo, value: slight-left }
+              - { label: Lekko w prawo, value: slight-right }
               - { label: Lewa strona, value: left }
               - { label: Prawa strona, value: right }
               - { label: Góra, value: top }

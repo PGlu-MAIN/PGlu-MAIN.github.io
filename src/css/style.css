@@ -88,19 +88,29 @@ img, svg { max-width: 100%; }
 .hero--photo .hero-photo--right { object-position: right center; }
 .hero--photo .hero-photo--top { object-position: center top; }
 .hero--photo .hero-photo--bottom { object-position: center bottom; }
+.hero--photo .hero-photo--slight-left { object-position: 37% center; }
+.hero--photo .hero-photo--slight-right { object-position: 63% center; }
 .hero--photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(5,15,38,.15); }
 .hero--photo { padding-block: 5rem; }
 /* The text sits on its own dark panel, so it stays readable on any photo. */
 .hero--photo .hero-text { max-width: 26rem; padding: 1.5rem 1.75rem; background: rgba(5,15,38,.82); border-top: 4px solid var(--gold-bright); border-radius: var(--radius); }
 .hero--photo .hero-text h1 { text-shadow: none; }
 @media (max-width: 40rem) { .hero--photo { padding-block: 2.5rem; } .hero--photo .hero-text { padding: 1.1rem 1.1rem 1.25rem; } }
-/* Wide screens: the photo starts right of the panel, so the panel never covers the
-   middle of the photo (the altar and the icon of Our Lady). */
+/* Wide screens: the panel sits near the left edge and the photo fills everything to
+   its right, so the panel never covers the photo. A shorter banner shows more of a
+   wide (panoramic) photo. */
 @media (min-width: 60rem) {
-  .hero--photo { --photo-left: calc(max(1rem, (100% - 70rem) / 2) + 27rem); }
+  .hero--photo { padding-block: 2.5rem; --gutter: clamp(1rem, 2vw, 2rem); --photo-left: calc(var(--gutter) + 26rem + .75rem); }
+  .hero--photo .container { width: auto; margin-inline: 0; padding-left: var(--gutter); }
   .hero--photo picture, .hero--photo > .hero-photo { left: var(--photo-left); width: auto; right: 0; }
   .hero--photo picture .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero--photo::after { inset: 0 auto 0 var(--photo-left); width: 5rem; background: linear-gradient(90deg, var(--blue-dark), rgba(11,33,80,0)); }
+  .hero--photo::after { inset: 0 auto 0 var(--photo-left); width: 2rem; background: linear-gradient(90deg, var(--blue-dark), rgba(11,33,80,0)); }
+  /* A compact panel keeps the banner short, which shows more of a panorama. */
+  .hero--photo .hero-text { padding: 1.25rem 1.5rem; }
+  .hero--photo .hero-text h1 { font-size: 2rem; }
+  .hero--photo .hero-times-title { margin-top: .9rem; }
+  .hero--photo .hero-actions { margin-top: 1rem; gap: .5rem; flex-wrap: nowrap; }
+  .hero--photo .hero-actions .button { padding: .6rem .9rem; font-size: .95rem; white-space: nowrap; }
 }
 
 /* Photos in pages, news and cards */

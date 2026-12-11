@@ -121,7 +121,7 @@ module. Updated in the same commit as any change that affects editing.
   | --- | --- | --- |
   | Zdjęcie na górze strony głównej | A wide (landscape) photo; without one the drawn church picture is shown | zdjecie-kosciola-panoramiczne.jpeg |
   | Opis zdjęcia | What the photo shows | Wnętrze kościoła: ołtarz z obrazem Matki Bożej Częstochowskiej |
-  | Kadrowanie | Which part of the photo stays visible on narrow phone screens: Środek, Lewa strona, Prawa strona, Góra, Dół | Środek |
+  | Kadrowanie | Which part of the photo stays visible when the whole photo does not fit (computers and phones): Środek, Lekko w lewo, Lekko w prawo, Lewa strona, Prawa strona, Góra, Dół | Lekko w lewo |
 - Common mistakes: a tall (portrait) photo, which is cropped heavily; leaving Opis zdjęcia empty.
 - How to undo: choose the previous photo again under "Zmień zdjęcie" (uploaded photos stay in Multimedia), or restore the previous version from the site history.
 
@@ -181,3 +181,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Bulletins – Large bulletin PDFs are shrunk automatically when the site is published (images at 150 dpi); visitors download the small version.
 - 2026-12-11 – Photos – Photo fields added: homepage photo (Ustawienia – Strona główna – zdjęcie), news photo, group photo, photo under a page title, and a picture button in every text box. Photos are resized automatically for fast loading.
 - 2026-12-11 – Homepage – Sunday Mass times on the homepage are a list, one line per day; on computers the homepage photo sits beside the text panel instead of behind it.
+- 2026-12-11 – Homepage – On computers the text panel sits near the left edge and the banner is shorter, so more of a panoramic photo shows; Kadrowanie gained "Lekko w lewo" and "Lekko w prawo".
