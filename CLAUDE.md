@@ -26,7 +26,8 @@
 - Sample content: titles start with "PRZYKŁAD". Never present sample content as real.
 - Accessibility target: WCAG 2.2 AA.
 - Keep it simple: Eleventy + Nunjucks templates, one CSS file, small vanilla JS only
-  where needed (the phone menu, the English button). No React, no Tailwind, no build tools beyond Eleventy.
+  where needed (the phone menu, the English button). No React, no Tailwind, no build tools beyond Eleventy and its official image
+  plugin (@11ty/eleventy-img, with sharp) for resizing photos.
 - Commit to git at the end of every phase, following "Writing style" and "Commits"
   below. Never force-push.
 - Work only inside this folder.
@@ -83,7 +84,11 @@ the training guide from this file.
 - `npm run dev`  → Eleventy dev server on http://localhost:8080 AND decap-server
   (port 8081) together, so /admin works with no login. Eleventy restarts itself when
   a content file is added or removed (its dev server misses new files otherwise).
-- `npm run build` → static site in `_site/`.
+- `npm run build` → static site in `_site/`. Afterwards `scripts/compress-pdfs.mjs`
+  shrinks PDFs over 1.5 MB in `_site/files/` with Ghostscript (installed only in the
+  publishing workflow; on the laptop the step just reports large files).
+- Photos: every `<img>` is turned into WebP/JPEG in widths 480–2400 at `/img/`; uploads
+  are not published full size (1200 px preview copies go to `/images/` for /admin).
 - Decap CMS 3 at /admin. For offline use, install `decap-cms@3` and copy every
   non-.map file from `node_modules/decap-cms/dist/` into `src/admin/` (the main
   `decap-cms.js` loads extra chunk files from the same folder). `scripts/copy-decap.mjs`
@@ -111,7 +116,9 @@ src/
   pages/                 static pages (markdown)
   announcements/  bulletins/  news/  events/  groups/   (one .md per entry)
   files/                 registration form PDF; files/bulletins/ bulletin PDFs
-  images/                parish-owned photos only (placeholders: plain shapes)
+  images/                parish-owned photos uploaded in /admin; hero.svg is the drawn
+                         placeholder used when no homepage photo is set
+  _data/home.json        homepage photo, its description and cropping
   admin/                 index.html, config.yml, decap-cms.js
   css/style.css   js/menu.js   js/translate.js
 ```
@@ -153,11 +160,15 @@ No English pages; an "English" button in the header translates the page in place
     download button and a link fallback.
 11. English button: in-place translation via the browser's Translator API; tip for the
     browser's own Translate feature where unavailable.
+12. Photos: homepage photo (text on a dark panel), optional photos for news, groups and
+    text pages, pictures inside text; each with a required-in-practice description (alt).
+13. Large PDFs are shrunk automatically when the site is published.
 
 ## Design rules
 - Original design, calm and Marian: deep blue and warm gold accents on white,
   high contrast. System font stack, body text at least 18px, generous spacing.
-- Mobile first. One strong hero photo; no sliders or carousels.
+- Mobile first. One strong hero photo (editable; drawn placeholder when empty); no
+  sliders or carousels.
 - Homepage order: hero with parish name and Sunday Masses; Mass times box; newest
   announcement; latest bulletin; news cards; upcoming events; quick links
   (Sakramenty, Biuletyn, Zapis do parafii, Kontakt, Wspieraj); footer with address,
