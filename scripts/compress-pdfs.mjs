@@ -12,6 +12,11 @@ const SITE = path.resolve("_site/files");
 const CACHE = path.resolve(".cache/pdf");
 const MIN_BYTES = 1.5 * 1024 * 1024; // smaller PDFs are left as they are
 const mb = (n) => (n / 1024 / 1024).toFixed(1) + " MB";
+// In GitHub Actions, results also appear as notes on the workflow run (visible without the full log).
+const note = (level, msg) => {
+  console.log(msg);
+  if (process.env.GITHUB_ACTIONS) console.log(`::${level} title=PDF::${msg.replace(/\n/g, " ")}`);
+};
 
 function findGhostscript() {
   for (const cmd of ["gs", "gswin64c", "gswin32c"]) {
@@ -59,12 +64,22 @@ for (const file of large) {
       `-sOutputFile=${tmp}`, file,
     ], { encoding: "utf8" });
     const ok = r.status === 0 && fs.existsSync(tmp) && fs.statSync(tmp).size > 0;
-    // Keep the original when shrinking fails or saves less than 10%.
-    if (ok && fs.statSync(tmp).size < original.length * 0.9) fs.renameSync(tmp, cached);
-    else { fs.rmSync(tmp, { force: true }); fs.writeFileSync(cached, original); }
+    if (!ok) {
+      // Not cached, so the next build tries again.
+      fs.rmSync(tmp, { force: true });
+      note("warning", `${name}: shrinking failed (exit ${r.status}): ${(r.stderr || r.stdout || "").slice(0, 300)}`);
+      continue;
+    }
+    // Keep the original when shrinking saves less than 10%.
+    if (fs.statSync(tmp).size < original.length * 0.9) fs.renameSync(tmp, cached);
+    else {
+      note("notice", `${name}: kept as uploaded (${mb(original.length)}); shrinking saved less than 10% (${mb(fs.statSync(tmp).size)})`);
+      fs.rmSync(tmp, { force: true });
+      fs.writeFileSync(cached, original);
+    }
   }
 
   const result = fs.readFileSync(cached);
   fs.writeFileSync(file, result);
-  console.log(`PDF: ${name}  ${mb(original.length)} -> ${mb(result.length)}`);
+  note("notice", `${name}: ${mb(original.length)} -> ${mb(result.length)}`);
 }
