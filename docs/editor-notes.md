@@ -4,7 +4,7 @@ Reference for volunteer editors of the parish website. Source for the editor tra
 module. Updated in the same commit as any change that affects editing.
 
 ## How editing works
-- Editing screen: `/admin` on the website. Left menu sections: Aktualności – ogłoszenia, Aktualności – wiadomości, Aktualności – wydarzenia, Biuletyn, Grupy parafialne, Strony, Ustawienia.
+- Editing screen: `/admin` on the website. Left menu sections: Aktualności, Aktualności – ogłoszenia, Aktualności – wydarzenia, Biuletyn, Grupy parafialne, Strony, Ustawienia.
 - To change something: open the section, open the entry (or press the "＋" button for a new one), change the fields, press "Opublikuj", then "Opublikuj teraz".
 - Signing in online: each editor is invited by e-mail from the DecapBridge dashboard and sets up their own login; no GitHub account is needed. Sign-in details are never shared between editors.
 - Offline demo on the laptop: the button "Zaloguj się" opens the screen without a password.
@@ -54,9 +54,9 @@ module. Updated in the same commit as any change that affects editing.
 - Common mistakes: forgetting to upload the PDF (the link then leads nowhere); wrong date.
 - How to undo: restore the previous version from the site history, or delete the entry.
 
-### Aktualności – wiadomości (news)
+### Aktualności (news)
 - Controls: news items.
-- Appears on: the "Wiadomości" part of the Aktualności page (all, newest first) and the three newest as cards on the homepage.
+- Appears on: the "Aktualności" part of the Aktualności page (all, newest first) and the three newest as cards on the homepage.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -183,3 +183,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Homepage – Sunday Mass times on the homepage are a list, one line per day; on computers the homepage photo sits beside the text panel instead of behind it.
 - 2026-12-11 – Homepage – On computers the text panel sits near the left edge and the banner is shorter, so more of a panoramic photo shows; Kadrowanie gained "Lekko w lewo" and "Lekko w prawo".
 - 2026-12-11 – Homepage – Below the photo banner the homepage shows only the three newest news cards and the quick links; Mass times, announcements, the bulletin and events are on their own pages.
+- 2026-12-11 – Naming – "Wiadomości" is now called "Aktualności" everywhere: the homepage heading, the news part of the Aktualności page and the /admin section (listed first).

@@ -46,6 +46,24 @@ editor:
   preview: false
 
 collections:
+  - name: news
+    label: Aktualności
+    label_singular: aktualność
+    description: "Aktualności z życia parafii: część „Aktualności” na stronie Aktualności. Trzy najnowsze widać na stronie głównej."
+    folder: src/news
+    extension: md
+    create: true
+    slug: "{{fields.date}}-{{slug}}"
+    summary: "{{date}} – {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Tytuł, name: title, widget: string }
+      - { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - { label: Skrót, name: summary, widget: text, hint: "Jedno lub dwa zdania, widoczne na karcie na stronie głównej." }
+      - { label: Zdjęcie (opcjonalne), name: image, widget: image, required: false, choose_url: false, hint: "Zdjęcie parafii (JPG lub PNG). Duże zdjęcia z telefonu są automatycznie zmniejszane." }
+      - { label: Opis zdjęcia, name: imageAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
+      - { label: Treść, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [image] }
+
   - name: announcements
     label: Aktualności – ogłoszenia
     label_singular: ogłoszenia na tydzień
@@ -60,24 +78,6 @@ collections:
       - { label: Tytuł, name: title, widget: string }
       - &date { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
       - { label: Treść, name: body, widget: markdown, buttons: &body_buttons [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [image] }
-
-  - name: news
-    label: Aktualności – wiadomości
-    label_singular: wiadomość
-    description: "Wiadomości z życia parafii na stronie Aktualności. Trzy najnowsze widać także na stronie głównej."
-    folder: src/news
-    extension: md
-    create: true
-    slug: "{{fields.date}}-{{slug}}"
-    summary: "{{date}} – {{title}}"
-    sortable_fields: [date, title]
-    fields:
-      - { label: Tytuł, name: title, widget: string }
-      - *date
-      - { label: Skrót, name: summary, widget: text, hint: "Jedno lub dwa zdania, widoczne na karcie na stronie głównej." }
-      - { label: Zdjęcie (opcjonalne), name: image, widget: image, required: false, choose_url: false, hint: "Zdjęcie parafii (JPG lub PNG). Duże zdjęcia z telefonu są automatycznie zmniejszane." }
-      - { label: Opis zdjęcia, name: imageAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
-      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [image] }
 
   - name: events
     label: Aktualności – wydarzenia

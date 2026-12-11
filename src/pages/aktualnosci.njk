@@ -4,7 +4,7 @@ title: "Aktualności"
 permalink: /aktualnosci/
 ---
 {%- set announcements = collections.announcements | newest -%}
-<p>Na skróty: <a href="#ogloszenia">Ogłoszenia</a> · <a href="#wydarzenia">Wydarzenia</a> · <a href="#wiadomosci">Wiadomości</a></p>
+<p>Na skróty: <a href="#ogloszenia">Ogłoszenia</a> · <a href="#wydarzenia">Wydarzenia</a> · <a href="#aktualnosci">Aktualności</a></p>
 
 <h2 id="ogloszenia">Ogłoszenia duszpasterskie</h2>
 {%- for item in announcements | limit(1) %}
@@ -29,7 +29,7 @@ permalink: /aktualnosci/
 <h2 id="wydarzenia">Nadchodzące wydarzenia</h2>
 {% include "partials/events-list.njk" %}
 
-<h2 id="wiadomosci">Wiadomości</h2>
+<h2 id="aktualnosci">Aktualności</h2>
 {%- for item in collections.news | newest %}
 <article class="entry">
   <h3>{{ item.data.title }}</h3>
@@ -40,5 +40,5 @@ permalink: /aktualnosci/
   {{ item.templateContent | safe }}
 </article>
 {%- else %}
-<p>Brak wiadomości.</p>
+<p>Brak aktualności.</p>
 {%- endfor %}
