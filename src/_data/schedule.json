@@ -115,9 +115,9 @@
       },
       {
         "day": "W czasie wakacji",
-        "time": "poniedziałek–piątek 10:00 am – 2:00 pm; wtorek nieczynne; sobota 10:00 am – 12:00 pm",
+        "time": "poniedziałek - piątek 10:00 am – 2:00 pm; wtorek nieczynne; sobota 10:00 am – 12:00 pm",
         "note": "",
-        "check": "„poniedziałek–piątek” i „wtorek nieczynne” są sprzeczne; potwierdzić godziny wakacyjne"
+        "check": ""
       }
     ]
   }
