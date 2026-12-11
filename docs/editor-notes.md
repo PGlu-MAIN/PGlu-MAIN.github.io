@@ -31,7 +31,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Aktualności – ogłoszenia (announcements)
 - Controls: the weekly parish announcements.
-- Appears on: homepage block "Ogłoszenia duszpasterskie" (newest entry only) and the top of the Aktualności page (newest in full, older ones folded under "Wcześniejsze ogłoszenia").
+- Appears on: the top of the Aktualności page (newest in full, older ones folded under "Wcześniejsze ogłoszenia").
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -43,7 +43,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Biuletyn (bulletins)
 - Controls: the weekly bulletin archive.
-- Appears on: page Biuletyn (all entries, newest first) and the homepage block "Najnowszy biuletyn".
+- Appears on: page Biuletyn (all entries, newest first).
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -71,7 +71,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Aktualności – wydarzenia (events)
 - Controls: upcoming parish events.
-- Appears on: the "Nadchodzące wydarzenia" part of the Aktualności page and the homepage block with upcoming events, soonest first.
+- Appears on: the "Nadchodzące wydarzenia" part of the Aktualności page, soonest first.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -146,7 +146,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Ustawienia – Godziny Mszy, spowiedzi i biura (settings, schedule)
 - Controls: all Mass, confession, anointing and office hours.
-- Appears on: homepage (hero summary and Mass box), Msze Święte i spowiedź, Kontakt, footer.
+- Appears on: homepage banner (Sunday Masses only), Msze Święte i spowiedź, Kontakt, footer (office hours).
 - Fields: five groups (Msze Święte niedzielne, Msze Święte w tygodniu, Spowiedź, Namaszczenie chorych, Biuro parafialne). Each has a Nagłówek and a list of Pozycje with:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -154,7 +154,7 @@ module. Updated in the same commit as any change that affects editing.
   | Godzina | Time | 9:00 am |
   | Uwaga | Short remark | po polsku |
   | Uwaga do sprawdzenia | Review note, visible only in the demo | – |
-  | Pomiń w skrócie na stronie głównej | Tick to leave the item out of the one-line summary on the homepage | – |
+  | Pomiń w skrócie na stronie głównej | Tick to leave the item out of the Sunday Mass list in the homepage banner | – |
 - Common mistakes: leaving "Dzień" empty; typing the time in a different style from the other entries.
 - How to undo: restore the previous version from the site history.
 
@@ -182,3 +182,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Photos – Photo fields added: homepage photo (Ustawienia – Strona główna – zdjęcie), news photo, group photo, photo under a page title, and a picture button in every text box. Photos are resized automatically for fast loading.
 - 2026-12-11 – Homepage – Sunday Mass times on the homepage are a list, one line per day; on computers the homepage photo sits beside the text panel instead of behind it.
 - 2026-12-11 – Homepage – On computers the text panel sits near the left edge and the banner is shorter, so more of a panoramic photo shows; Kadrowanie gained "Lekko w lewo" and "Lekko w prawo".
+- 2026-12-11 – Homepage – Below the photo banner the homepage shows only the three newest news cards and the quick links; Mass times, announcements, the bulletin and events are on their own pages.
