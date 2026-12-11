@@ -119,6 +119,7 @@ src/
   images/                parish-owned photos uploaded in /admin; hero.svg is the drawn
                          placeholder used when no homepage photo is set
   _data/home.json        homepage photo, its description and cropping
+  _data/give.json        giving: Pushpay link, SMS code and number, QR image
   admin/                 index.html, config.yml, decap-cms.js
   css/style.css   js/menu.js   js/translate.js
 ```
@@ -139,7 +140,7 @@ Polish (main):
 - Katecheza `/katecheza/`
 - Szkoła Języka Polskiego `/szkola-polska/`
 - Wideo `/wideo/`
-- Wspieraj parafię `/wspieraj/` (placeholder: "wkrótce")
+- Wspieraj parafię `/wspieraj/`: online giving, Text to Give and QR code (all via Pushpay)
 - Zapis do parafii `/zapis-do-parafii/` (registration form PDF shown in the page)
 - Kontakt `/kontakt/`
 - Czytania na dziś: outgoing link only (menu or footer)
@@ -151,7 +152,9 @@ No English pages; an "English" button in the header translates the page in place
 3. Bulletin archive: one entry per week (date, title, PDF), newest first.
 4. News ("Aktualności"): three newest as cards on the homepage, all on Aktualności.
 5. Events: upcoming list on Aktualności; past events hidden at build time.
-6. Give: button to /wspieraj/ ("wkrótce"); no payment code.
+6. Give: /wspieraj/ links out to Pushpay (button, SMS code and number, QR code), all from
+   src/_data/give.json; no payment code on the site. A new QR image must be scanned to
+   confirm it opens the parish's Pushpay page.
 7. Video: embed the parish YouTube channel's live-stream list (channel ID in site.json)
    and a button to the channel's Streams page as the fallback.
 8. Groups: one card per group, name, short description, meeting time, contact.
