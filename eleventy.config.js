@@ -1,13 +1,49 @@
 import fs from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 export default function (eleventyConfig) {
   const site = JSON.parse(fs.readFileSync("./src/_data/site.json", "utf8"));
 
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
-  eleventyConfig.addPassthroughCopy("src/images");
+  // Uploaded photos are not copied as they are: the image plugin below publishes
+  // resized versions to /img/, and small preview copies go to /images/ (see
+  // "eleventy.after"). Only drawn SVGs (favicon, hero placeholder) are copied as is.
+  eleventyConfig.addPassthroughCopy("src/images/*.svg");
   eleventyConfig.addPassthroughCopy("src/files");
   eleventyConfig.addPassthroughCopy("src/admin");
+  // Every <img> on the site (photo fields and pictures inserted in text) becomes a
+  // <picture> with WebP and JPEG in several widths, so phone photos of 4–5 MB load fast.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["webp", "jpeg"],
+    widths: [480, 960, 1600, 2400],
+    svgShortCircuit: true,
+    // A deleted or broken photo must not stop the whole site from publishing.
+    failOnError: false,
+    htmlOptions: { imgAttributes: { loading: "lazy", decoding: "async" } },
+  });
+
+  // /admin shows thumbnails from /images/<file>. Instead of publishing the full-size
+  // uploads there, publish copies at most 1200 px wide (same name and format).
+  eleventyConfig.on("eleventy.after", async ({ directories }) => {
+    const from = "src/images";
+    const to = path.join(directories.output, "images");
+    fs.mkdirSync(to, { recursive: true });
+    for (const name of fs.readdirSync(from)) {
+      if (!/\.(jpe?g|png|webp|gif)$/i.test(name)) continue;
+      const src = path.join(from, name);
+      const out = path.join(to, name);
+      if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs) continue;
+      try {
+        await sharp(src).rotate().resize({ width: 1200, withoutEnlargement: true }).toFile(out);
+      } catch (e) {
+        console.warn(`[images] preview copy skipped for ${name}: ${e.message}`);
+      }
+    }
+  });
+
   eleventyConfig.addFilter("htmlDateString", (d) => new Date(d).toISOString().slice(0, 10));
 
   const MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
