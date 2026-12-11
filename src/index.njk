@@ -3,12 +3,17 @@ layout: layouts/base.njk
 title: "Strona główna"
 permalink: /
 ---
-<section class="hero">
+<section class="hero{% if home.heroImage %} hero--photo{% endif %}">
+  {%- if home.heroImage %}
+  <img class="hero-photo hero-photo--{{ home.heroPosition or 'center' }}" src="{{ home.heroImage }}" alt="{{ home.heroAlt }}" sizes="100vw" loading="eager" fetchpriority="high">
+  {%- endif %}
   <div class="container">
+   <div class="hero-text">
     <h1>{{ site.name }}</h1>
     <p class="hero-city">{{ site.city }}</p>
     <p class="hero-times"><strong>Msze niedzielne:</strong> {{ schedule.sunday.items | daySummary }}</p>
     <p class="hero-actions"><a class="button" href="/msze-swiete/">Wszystkie godziny Mszy</a> <a class="button" href="/wspieraj/">Wspieraj parafię</a></p>
+   </div>
   </div>
 </section>
 {% include "partials/schedule-box.njk" %}

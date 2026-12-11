@@ -59,7 +59,7 @@ collections:
     fields:
       - { label: Tytuł, name: title, widget: string }
       - &date { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
-      - { label: Treść, name: body, widget: markdown, buttons: &body_buttons [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [] }
+      - { label: Treść, name: body, widget: markdown, buttons: &body_buttons [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [image] }
 
   - name: news
     label: Aktualności – wiadomości
@@ -75,7 +75,9 @@ collections:
       - { label: Tytuł, name: title, widget: string }
       - *date
       - { label: Skrót, name: summary, widget: text, hint: "Jedno lub dwa zdania, widoczne na karcie na stronie głównej." }
-      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [] }
+      - { label: Zdjęcie (opcjonalne), name: image, widget: image, required: false, choose_url: false, hint: "Zdjęcie parafii (JPG lub PNG). Duże zdjęcia z telefonu są automatycznie zmniejszane." }
+      - { label: Opis zdjęcia, name: imageAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
+      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [image] }
 
   - name: events
     label: Aktualności – wydarzenia
@@ -123,7 +125,9 @@ collections:
     fields:
       - { label: Nazwa, name: title, widget: string }
       - { label: Kolejność, name: order, widget: number, value_type: int, min: 1, hint: "Mniejsze numery są wyżej." }
-      - { label: Opis, name: body, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [] }
+      - { label: Opis, name: body, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [image] }
+      - { label: Zdjęcie grupy (opcjonalne), name: image, widget: image, required: false, choose_url: false, hint: "Zdjęcie parafii (JPG lub PNG). Duże zdjęcia z telefonu są automatycznie zmniejszane." }
+      - { label: Opis zdjęcia, name: imageAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
       - { label: Termin spotkań, name: meeting, widget: string, required: false, hint: "Na przykład: soboty 11:00–1:00" }
       - { label: Kontakt, name: contact, widget: string, required: false, hint: "Osoba kontaktowa, telefon lub e-mail." }
       - { label: Uwaga do sprawdzenia, name: check, widget: string, required: false, hint: "Widoczna tylko w wersji demo." }
@@ -141,12 +145,31 @@ collections:
       - { label: Tytuł, name: title, widget: string }
       - { label: Układ, name: layout, widget: hidden, default: layouts/page.njk }
       - { label: Adres, name: permalink, widget: hidden }
-      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [] }
+      - { label: Zdjęcie pod tytułem (opcjonalne), name: image, widget: image, required: false, choose_url: false, hint: "Zdjęcie parafii (JPG lub PNG). Duże zdjęcia z telefonu są automatycznie zmniejszane." }
+      - { label: Opis zdjęcia, name: imageAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
+      - { label: Treść, name: body, widget: markdown, buttons: *body_buttons, editor_components: [image] }
 
   - name: settings
     label: Ustawienia
-    description: "Dane parafii i godziny. Zmiana tutaj zmienia wszystkie strony, na których pojawiają się te dane."
+    description: "Zdjęcie strony głównej, dane parafii i godziny. Zmiana tutaj zmienia wszystkie strony, na których pojawiają się te dane."
     files:
+      - name: home
+        label: Strona główna – zdjęcie
+        file: src/_data/home.json
+        fields:
+          - { label: Zdjęcie na górze strony głównej, name: heroImage, widget: image, required: false, choose_url: false, hint: "Najlepiej szerokie zdjęcie (poziome). Nazwa parafii i godziny Mszy są wyświetlane na ciemnym panelu po lewej stronie zdjęcia. Bez zdjęcia pokazuje się rysunek kościoła." }
+          - { label: Opis zdjęcia, name: heroAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
+          - label: Kadrowanie
+            name: heroPosition
+            widget: select
+            default: center
+            hint: "Która część zdjęcia ma być zawsze widoczna, gdy ekran jest wąski (telefon)."
+            options:
+              - { label: Środek, value: center }
+              - { label: Lewa strona, value: left }
+              - { label: Prawa strona, value: right }
+              - { label: Góra, value: top }
+              - { label: Dół, value: bottom }
       - name: site
         label: Dane parafii
         file: src/_data/site.json

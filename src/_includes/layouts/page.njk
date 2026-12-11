@@ -3,5 +3,8 @@ layout: layouts/base.njk
 ---
 <div class="container prose">
   <h1>{{ title }}</h1>
+  {%- if image %}
+  <img class="page-photo" src="{{ image }}" alt="{{ imageAlt }}" sizes="(min-width: 54rem) 48rem, 100vw">
+  {%- endif %}
   {{ content | safe }}
 </div>

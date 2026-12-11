@@ -12,7 +12,9 @@ module. Updated in the same commit as any change that affects editing.
 - Changes become visible on the site a few minutes after publishing (on the demo: within seconds).
 - Every change is kept in the site's history and can be undone.
 - Dates are picked from a calendar and shown as DD.MM.YYYY.
-- Text boxes ("Treść", "Opis") offer bold, italic, link, headings and lists only.
+- Text boxes ("Treść", "Opis") offer bold, italic, link, headings, lists and a picture button ("Obraz"); the picture dialog asks for a short description (alt text).
+- Photos: upload JPG or PNG straight from a phone; the site makes small, fast versions automatically. Every photo field has an "Opis zdjęcia": a short description of what the photo shows, read aloud to blind visitors. Use only photos the parish owns; for photos where people can be recognised, especially children, follow the diocese's consent rules.
+- All uploaded files are listed under "Multimedia" at the top of the editing screen.
 - The yellow "do sprawdzenia" notes seen in the demo are written as `{% check %} ... {% endcheck %}` in page text; editing the page keeps them; they are removed before the site goes live.
 
 ## Collections in /admin
@@ -61,6 +63,8 @@ module. Updated in the same commit as any change that affects editing.
   | Tytuł | Headline | Rekolekcje adwentowe |
   | Data | Publication date | 9 listopada 2026 |
   | Skrót | One or two sentences, shown on the homepage card | Zapowiedź rekolekcji. |
+  | Zdjęcie (opcjonalne) | A photo shown on the homepage card and above the text on Aktualności | – |
+  | Opis zdjęcia | What the photo shows, in a few words | Chór podczas Pasterki |
   | Treść | Full text, shown on the Aktualności page | – |
 - Common mistakes: empty Skrót leaves an empty card; very long Skrót makes the card tall.
 - How to undo: restore the previous version from the site history, or delete the entry.
@@ -87,6 +91,8 @@ module. Updated in the same commit as any change that affects editing.
   | Nazwa | Group name | Koło Biblijne |
   | Kolejność | Number; smaller numbers come first | 1 |
   | Opis | Short description | Studium Pisma Świętego. |
+  | Zdjęcie grupy (opcjonalne) | A photo shown at the top of the group's card | – |
+  | Opis zdjęcia | What the photo shows, in a few words | Ministranci przy ołtarzu |
   | Termin spotkań | When the group meets | soboty 11:00–1:00 |
   | Kontakt | Contact person or e-mail | – |
   | Uwaga do sprawdzenia | Note for reviewers; visible only in the demo | brak osoby kontaktowej |
@@ -100,10 +106,24 @@ module. Updated in the same commit as any change that affects editing.
   | Polish label | What to enter | Example |
   | --- | --- | --- |
   | Tytuł | Page heading | Bierzmowanie |
-  | Treść | The page text with headings, lists and links | – |
+  | Zdjęcie pod tytułem (opcjonalne) | A photo shown under the page heading | – |
+  | Opis zdjęcia | What the photo shows, in a few words | Chrzcielnica w kościele |
+  | Treść | The page text with headings, lists, links and pictures | – |
 - Not editable here: Msze Święte i spowiedź, Kontakt, Aktualności, Biuletyn, Grupy parafialne, Wideo and Wspieraj parafię. Their content comes from the other sections.
 - Common mistakes: deleting a heading level so the page structure breaks (use "Nagłówki" instead of bold text for headings); pasting text with odd formatting from Word (paste as plain text).
 - How to undo: restore the previous version from the site history.
+
+### Ustawienia – Strona główna – zdjęcie (settings, home)
+- Controls: the large photo at the top of the homepage.
+- Appears on: homepage, behind the parish name and Sunday Mass times (the text sits on a dark panel on the left).
+- Fields:
+  | Polish label | What to enter | Example |
+  | --- | --- | --- |
+  | Zdjęcie na górze strony głównej | A wide (landscape) photo; without one the drawn church picture is shown | zdjecie-kosciola-panoramiczne.jpeg |
+  | Opis zdjęcia | What the photo shows | Wnętrze kościoła: ołtarz z obrazem Matki Bożej Częstochowskiej |
+  | Kadrowanie | Which part of the photo stays visible on narrow phone screens: Środek, Lewa strona, Prawa strona, Góra, Dół | Środek |
+- Common mistakes: a tall (portrait) photo, which is cropped heavily; leaving Opis zdjęcia empty.
+- How to undo: choose the previous photo again under "Zmień zdjęcie" (uploaded photos stay in Multimedia), or restore the previous version from the site history.
 
 ### Ustawienia – Dane parafii (settings, site)
 - Controls: parish name, address, phone, e-mail, pastoral care, the readings link, the registration form and the YouTube channel.
@@ -159,3 +179,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-11-29 – Social media – The parish Facebook page is linked in the footer and on Kontakt; profiles are added or changed under Media społecznościowe in Dane parafii.
 - 2026-11-29 – Sign-in – Online editing of the demo (pglu-main.github.io/admin) works through DecapBridge; editors receive an e-mail invitation and use their own login.
 - 2026-12-11 – Bulletins – Large bulletin PDFs are shrunk automatically when the site is published (images at 150 dpi); visitors download the small version.
+- 2026-12-11 – Photos – Photo fields added: homepage photo (Ustawienia – Strona główna – zdjęcie), news photo, group photo, photo under a page title, and a picture button in every text box. Photos are resized automatically for fast loading.

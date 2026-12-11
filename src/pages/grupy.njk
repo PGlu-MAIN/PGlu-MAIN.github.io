@@ -6,6 +6,9 @@ permalink: /grupy/
 <div class="card-grid">
 {%- for item in collections.groupsSorted %}
   <article class="card">
+    {%- if item.data.image %}
+    <img class="card-photo" src="{{ item.data.image }}" alt="{{ item.data.imageAlt }}" sizes="(min-width: 60rem) 22rem, 100vw">
+    {%- endif %}
     <h2>{{ item.data.title }}</h2>
     {{ item.templateContent | safe }}
     {%- if item.data.meeting %}<p><strong>Spotkania:</strong> {{ item.data.meeting }}</p>{% endif %}
