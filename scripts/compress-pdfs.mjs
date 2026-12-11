@@ -6,6 +6,7 @@
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const SITE = path.resolve("_site/files");
@@ -55,7 +56,9 @@ for (const file of large) {
   const name = path.relative(SITE, file);
 
   if (!fs.existsSync(cached)) {
-    const tmp = cached + ".tmp";
+    // Ghostscript's safe mode refused to write inside the hidden .cache folder; the
+    // system temp folder works, and the result is moved into the cache afterwards.
+    const tmp = path.join(os.tmpdir(), `${hash}.pdf`);
     const r = spawnSync(gs, [
       "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.5",
       // /ebook: images at 150 dpi; sharp on screen and fine for home printing.
@@ -71,7 +74,7 @@ for (const file of large) {
       continue;
     }
     // Keep the original when shrinking saves less than 10%.
-    if (fs.statSync(tmp).size < original.length * 0.9) fs.renameSync(tmp, cached);
+    if (fs.statSync(tmp).size < original.length * 0.9) { fs.copyFileSync(tmp, cached); fs.rmSync(tmp, { force: true }); }
     else {
       note("notice", `${name}: kept as uploaded (${mb(original.length)}); shrinking saved less than 10% (${mb(fs.statSync(tmp).size)})`);
       fs.rmSync(tmp, { force: true });
