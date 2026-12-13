@@ -11,6 +11,8 @@
         <p class="meta">{{ item.date | polishDate }}</p>
         <p>{{ item.data.summary }}</p>
       </article>
+      {%- else %}
+      <p>Brak aktualności.</p>
       {%- endfor %}
     </div>
     <p><a href="/aktualnosci/#aktualnosci">Wszystkie aktualności</a></p>

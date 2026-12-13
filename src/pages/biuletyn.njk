@@ -4,8 +4,13 @@ title: "Biuletyn"
 permalink: /biuletyn/
 ---
 <p>Biuletyny parafialne, jeden na tydzień, od najnowszego.</p>
+{%- set bulletins = collections.bulletins | newest %}
+{%- if bulletins.length %}
 <ul class="schedule-list">
-{%- for item in collections.bulletins | newest %}
+{%- for item in bulletins %}
   <li><a href="{{ item.data.pdf }}">{{ item.data.title }}</a> <span class="meta">(PDF, {{ item.date | polishDate }})</span></li>
 {%- endfor %}
 </ul>
+{%- else %}
+<p>Brak biuletynów.</p>
+{%- endif %}
