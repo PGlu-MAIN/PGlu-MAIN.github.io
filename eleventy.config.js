@@ -51,15 +51,18 @@ export default function (eleventyConfig) {
     const x = new Date(d);
     return `${x.getUTCDate()} ${MONTHS[x.getUTCMonth()]} ${x.getUTCFullYear()}`;
   });
-  eleventyConfig.addFilter("newest", (items, n = items.length) =>
-    [...items].sort((a, b) => b.date - a.date).slice(0, n)
-  );
+  // Editors can delete every entry of a section; Eleventy then has no collection at all
+  // (undefined, not an empty list). Every list helper treats a missing list as empty.
+  eleventyConfig.addFilter("newest", (items, n) => {
+    const list = Array.isArray(items) ? [...items] : [];
+    return list.sort((a, b) => b.date - a.date).slice(0, n ?? list.length);
+  });
 
   // Groups schedule items by consecutive day: [{ day: "Sobota", times: ["4:00 pm", "5:30 pm"] }, …].
   // Items with "hideInSummary" are skipped (used for the homepage summary).
   const dayGroups = (items) => {
     const days = [];
-    for (const item of items.filter((i) => !i.hideInSummary)) {
+    for (const item of (Array.isArray(items) ? items : []).filter((i) => i && !i.hideInSummary)) {
       const last = days[days.length - 1];
       if (last && last.day === item.day) last.times.push(item.time);
       else days.push({ day: item.day, times: [item.time] });
@@ -70,7 +73,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("daySummary", (items) =>
     dayGroups(items).map((d) => `${d.day} ${d.times.join(", ")}`).join("; ")
   );
-  eleventyConfig.addFilter("limit", (items, n) => items.slice(0, n));
+  eleventyConfig.addFilter("limit", (items, n) => (Array.isArray(items) ? items.slice(0, n) : []));
 
   // Past events are dropped at build time, so the site must be rebuilt daily.
   eleventyConfig.addCollection("upcomingEvents", (api) => {
@@ -82,7 +85,8 @@ export default function (eleventyConfig) {
       .sort((a, b) => a.date - b.date);
   });
   eleventyConfig.addCollection("groupsSorted", (api) =>
-    api.getFilteredByTag("groups").sort((a, b) => a.data.order - b.data.order)
+    // A group without a number goes last instead of breaking the order.
+    api.getFilteredByTag("groups").sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
   );
 
   // The custom domain file is only shipped when the demo switch is off.

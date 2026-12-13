@@ -11,7 +11,7 @@ permalink: /kontakt/
   Tel. {{ site.phone }}<br>
   E-mail <a href="mailto:{{ site.email }}">{{ site.email }}</a>
 </address>
-{%- if site.social.length %}
+{%- if site.social and site.social.length %}
 <p>Parafia w internecie:
 {%- for link in site.social %} <a href="{{ link.url }}" rel="noopener">{{ link.text or link.label }}</a>{% if not loop.last %},{% endif %}{% endfor %}.</p>
 {%- endif %}

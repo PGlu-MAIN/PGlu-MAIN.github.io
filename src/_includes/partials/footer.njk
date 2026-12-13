@@ -5,10 +5,10 @@
       <p class="footer-name">{{ site.name }}</p>
       <address>
         {{ site.address }}<br>
-        {{ ui.phone }} <a href="tel:{{ site.phone | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}">{{ site.phone }}</a><br>
+        {{ ui.phone }} <a href="tel:{{ (site.phone or "") | replace('(', '') | replace(')', '') | replace(' ', '') | replace('-', '') }}">{{ site.phone }}</a><br>
         {{ ui.email }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </address>
-      {%- if site.social.length %}
+      {%- if site.social and site.social.length %}
       <ul class="social-links">
         {%- for link in site.social %}
         <li><a href="{{ link.url }}" rel="noopener">{{ link.text or link.label }}</a></li>

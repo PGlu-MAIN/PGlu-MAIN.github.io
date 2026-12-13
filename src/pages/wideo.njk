@@ -5,8 +5,13 @@ permalink: /wideo/
 ---
 {#- "UULV" + channel ID without its "UC" prefix is YouTube's list of the channel's past live streams.
     youtube-nocookie.com sets no cookies until a video is played. -#}
-{%- set streamsList = "UULV" + site.youtubeChannelId.slice(2) -%}
+{%- set channelId = site.youtubeChannelId or "" -%}
 <p>Transmisje na żywo i nagrania z kanału parafii na YouTube.</p>
+{%- if channelId %}
+{%- set streamsList = "UULV" + channelId.slice(2) %}
 <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/videoseries?list={{ streamsList }}" title="Transmisje parafii na YouTube" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+{%- endif %}
+{%- if site.youtubeChannelUrl %}
 <p><a class="button" href="{{ site.youtubeChannelUrl }}" rel="noopener">Otwórz kanał parafii na YouTube</a></p>
+{%- endif %}
 <p>Jeśli odtwarzacz się nie wyświetla (na przykład bez połączenia z internetem), skorzystaj z przycisku powyżej.</p>
