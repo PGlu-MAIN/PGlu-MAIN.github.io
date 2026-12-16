@@ -2,7 +2,7 @@
 title: Grafik na Boże Narodzenie
 date: 2026-11-09
 summary: Grafik na Boże Narodzenie
-image: /images/grafik_na_boze_narodzenie.jpg
+image: /images/boze-narodzenie-w-blasku-betlejem.png
 ---
 PORZĄDEK SPOWIEDZI I NABOŻEŃSTW W OKRESIE BOŻEGO NARODZENIA 
 
