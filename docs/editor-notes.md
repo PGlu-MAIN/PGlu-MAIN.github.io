@@ -127,7 +127,7 @@ module. Updated in the same commit as any change that affects editing.
   | Adres | Street address | 3100 18 Mile Rd., Sterling Heights, MI 48314 |
   | Telefon, E-mail | Contact details | (586) 977-7267 |
   | Opieka duszpasterska | Order caring for the parish | Towarzystwo Chrystusowe |
-  | Adres strony z czytaniami na dziś | Full link starting with https:// | https://mateusz.pl/czytania/2026/ |
+  | Adres strony z czytaniami na dziś | Full link starting with https:// | https://mateusz.pl/czytania/ |
   | Formularz zapisu do parafii (PDF) | The registration form file, uploaded in the editor; shown inside the page Zapis do parafii and offered for download | formularz-zapisu-do-parafii.pdf |
   | Media społecznościowe | One entry per profile: Serwis (e.g. Facebook), Tekst linku, Adres (full https:// link). Shown in the footer and on Kontakt | Facebook – Parafia na Facebooku – https://www.facebook.com/parisholc |
   | Adres kanału YouTube | Link to the channel's streams page, used for the button on the Wideo page | https://www.youtube.com/@OurLadyOfCzestochowaSterlingHt/streams |
