@@ -152,7 +152,7 @@ module. Updated in the same commit as any change that affects editing.
   | Adres | Street address | 3100 18 Mile Rd., Sterling Heights, MI 48314 |
   | Telefon, E-mail | Contact details | (586) 977-7267 |
   | Opieka duszpasterska | Order caring for the parish | Towarzystwo Chrystusowe |
-  | Adres strony z czytaniami na dziś | Full link starting with https:// | – |
+  | Adres strony z czytaniami na dziś | Full link starting with https:// | https://mateusz.pl/czytania/2026/ |
   | Formularz zapisu do parafii (PDF) | The registration form file, uploaded in the editor; shown inside the page Zapis do parafii and offered for download | formularz-zapisu-do-parafii.pdf |
   | Media społecznościowe | One entry per profile: Serwis (e.g. Facebook), Tekst linku, Adres (full https:// link). Shown in the footer and on Kontakt | Facebook – Parafia na Facebooku – https://www.facebook.com/parisholc |
   | Adres kanału YouTube | Link to the channel's streams page, used for the button on the Wideo page | https://www.youtube.com/@OurLadyOfCzestochowaSterlingHt/streams |
@@ -202,3 +202,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Naming – "Wiadomości" is now called "Aktualności" everywhere: the homepage heading, the news part of the Aktualności page and the /admin section (listed first).
 - 2026-12-11 – Groups – The parish council (Rada parafialna i finansowa) moved onto the Grupy parafialne page, reached by a tab at the top; its separate page and menu item are removed. Its text is still edited under Strony.
 - 2026-12-11 – Giving – The Wspieraj parafię page shows online giving (Pushpay), Text to Give and a QR code; the details are edited under Ustawienia – Wspieraj parafię – ofiary.
+- 2026-12-16 – Readings – The "Czytania na dziś" menu link now opens the daily readings calendar at mateusz.pl; the link is edited under Ustawienia – Dane parafii.

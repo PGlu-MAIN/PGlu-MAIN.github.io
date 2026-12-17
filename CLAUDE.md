@@ -158,7 +158,8 @@ No English pages; an "English" button in the header translates the page in place
 7. Video: embed the parish YouTube channel's live-stream list (channel ID in site.json)
    and a button to the channel's Streams page as the fallback.
 8. Groups: one card per group, name, short description, meeting time, contact.
-9. Daily readings: outgoing link; never copy readings into the site.
+9. Daily readings: outgoing link to mateusz.pl (readingsUrl in site.json); never copy
+   readings into the site.
 10. Registration form: PDF hosted on the site, shown inside /zapis-do-parafii/ with a
     download button and a link fallback.
 11. English button: in-place translation via the browser's Translator API; tip for the
