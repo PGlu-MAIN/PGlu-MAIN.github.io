@@ -49,7 +49,7 @@ collections:
   - name: news
     label: Aktualności
     label_singular: aktualność
-    description: "Aktualności z życia parafii na stronie Aktualności. Trzy najnowsze widać na stronie głównej."
+    description: "Aktualności z życia parafii na stronie Aktualności. Trzy najnowsze widać na stronie głównej; kliknięcie karty prowadzi do pełnej treści."
     folder: src/news
     extension: md
     create: true

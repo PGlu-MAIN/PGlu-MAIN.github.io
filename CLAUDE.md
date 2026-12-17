@@ -129,8 +129,8 @@ Polish (main):
 - Strona główna `/`
 - Msze Święte i spowiedź `/msze-swiete/`
 - Biuletyn `/biuletyn/`
-- Aktualności `/aktualnosci/`: the news items only, newest first. No announcements,
-  events or Mass intentions.
+- Aktualności `/aktualnosci/`: the news items only, newest first, each with an id
+  anchor the homepage cards link to. No announcements, events or Mass intentions.
 - Sakramenty `/sakramenty/` with one page each: `chrzest`, `bierzmowanie`,
   `eucharystia`, `pokuta`, `namaszczenie-chorych`, `malzenstwo`
 - O nas (historia) `/o-nas/`
@@ -150,7 +150,7 @@ No English pages; an "English" button in the header translates the page in place
 1. Mass and confession times: homepage box + full page, both from schedule.json.
 2. (Removed by the pastor's decision: announcements; notices go into Aktualności.)
 3. Bulletin archive: one entry per week (date, title, PDF), newest first.
-4. News ("Aktualności"): three newest as cards on the homepage, all on Aktualności.
+4. News ("Aktualności"): three newest as clickable cards on the homepage, all on Aktualności.
 5. (Removed by the pastor's decision: events.)
 6. Give: /wspieraj/ links out to Pushpay (button, SMS code and number, QR code), all from
    src/_data/give.json; no payment code on the site. A new QR image must be scanned to

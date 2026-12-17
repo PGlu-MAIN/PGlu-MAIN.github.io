@@ -44,7 +44,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Aktualności (news)
 - Controls: news items.
-- Appears on: the Aktualności page (all, newest first) and the three newest as cards on the homepage.
+- Appears on: the Aktualności page (all, newest first) and the three newest as cards on the homepage. Clicking a homepage card opens the Aktualności page at that item's full text.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -177,5 +177,6 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Naming – "Wiadomości" is now called "Aktualności" everywhere: the homepage heading, the news part of the Aktualności page and the /admin section (listed first).
 - 2026-12-11 – Groups – The parish council (Rada parafialna i finansowa) moved onto the Grupy parafialne page, reached by a tab at the top; its separate page and menu item are removed. Its text is still edited under Strony.
 - 2026-12-11 – Giving – The Wspieraj parafię page shows online giving (Pushpay), Text to Give and a QR code; the details are edited under Ustawienia – Wspieraj parafię – ofiary.
-- 2026-12-16 – Readings – The "Czytania na dziś" menu link now opens the daily readings calendar at mateusz.pl; the link is edited under Ustawienia – Dane parafii.
+- 2026-12-16 – Homepage – The three Aktualności cards on the homepage are clickable; each opens the Aktualności page at that item's full text.
 - 2026-12-16 – Aktualności – Announcements (Ogłoszenia duszpasterskie) and upcoming events (Nadchodzące wydarzenia) are removed from the site and from /admin; the Aktualności page shows only the news items. Parish notices are now entered as Aktualności.
+- 2026-12-16 – Readings – The "Czytania na dziś" menu link now opens the daily readings calendar at mateusz.pl; the link is edited under Ustawienia – Dane parafii.

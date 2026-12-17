@@ -3,8 +3,9 @@ layout: layouts/page.njk
 title: "Aktualności"
 permalink: /aktualnosci/
 ---
+{#- Each entry has an id so the homepage cards can link straight to it. #}
 {%- for item in collections.news | newest %}
-<article class="entry">
+<article class="entry" id="{{ item.date | htmlDateString }}-{{ item.fileSlug }}">
   <h2>{{ item.data.title }}</h2>
   <p class="meta">{{ item.date | polishDate }}</p>
   {%- if item.data.image %}
