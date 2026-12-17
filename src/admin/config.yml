@@ -49,7 +49,7 @@ collections:
   - name: news
     label: Aktualności
     label_singular: aktualność
-    description: "Aktualności z życia parafii: część „Aktualności” na stronie Aktualności. Trzy najnowsze widać na stronie głównej."
+    description: "Aktualności z życia parafii na stronie Aktualności. Trzy najnowsze widać na stronie głównej."
     folder: src/news
     extension: md
     create: true
@@ -58,42 +58,11 @@ collections:
     sortable_fields: [date, title]
     fields:
       - { label: Tytuł, name: title, widget: string }
-      - { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
+      - &date { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
       - { label: Skrót, name: summary, widget: text, hint: "Jedno lub dwa zdania, widoczne na karcie na stronie głównej." }
       - { label: Zdjęcie (opcjonalne), name: image, widget: image, required: false, choose_url: false, hint: "Zdjęcie parafii (JPG lub PNG). Duże zdjęcia z telefonu są automatycznie zmniejszane." }
       - { label: Opis zdjęcia, name: imageAlt, widget: string, required: false, hint: "Krótko, co widać na zdjęciu (np. „Chór podczas Pasterki”). Czytają to osoby niewidome." }
-      - { label: Treść, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [image] }
-
-  - name: announcements
-    label: Aktualności – ogłoszenia
-    label_singular: ogłoszenia na tydzień
-    description: "Ogłoszenia duszpasterskie na stronie Aktualności. Najnowsze (według daty) widać także na stronie głównej."
-    folder: src/announcements
-    extension: md
-    create: true
-    slug: "{{fields.date}}"
-    summary: "{{date}} – {{title}}"
-    sortable_fields: [date, title]
-    fields:
-      - { label: Tytuł, name: title, widget: string }
-      - &date { label: Data, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, picker_utc: true }
       - { label: Treść, name: body, widget: markdown, buttons: &body_buttons [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list], editor_components: [image] }
-
-  - name: events
-    label: Aktualności – wydarzenia
-    label_singular: wydarzenie
-    description: "Nadchodzące wydarzenia na stronie Aktualności i na stronie głównej. Znikają same po upływie daty."
-    folder: src/events
-    extension: md
-    create: true
-    slug: "{{fields.date}}-{{slug}}"
-    summary: "{{date}} – {{title}}"
-    sortable_fields: [date, title]
-    fields:
-      - { label: Tytuł, name: title, widget: string }
-      - *date
-      - { label: Godzina, name: time, widget: string, required: false, hint: "Na przykład: po Mszy o 1:00 pm" }
-      - { label: Miejsce, name: place, widget: string, required: false, hint: "Na przykład: sala parafialna" }
 
   - name: bulletins
     label: Biuletyn

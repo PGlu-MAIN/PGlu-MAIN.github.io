@@ -114,7 +114,7 @@ src/
   _includes/partials/    header, footer, demo-banner, schedule-box, translate, …
   index.njk              Polish homepage
   pages/                 static pages (markdown)
-  announcements/  bulletins/  news/  events/  groups/   (one .md per entry)
+  bulletins/  news/  groups/   (one .md per entry)
   files/                 registration form PDF; files/bulletins/ bulletin PDFs
   images/                parish-owned photos uploaded in /admin; hero.svg is the drawn
                          placeholder used when no homepage photo is set
@@ -129,8 +129,8 @@ Polish (main):
 - Strona główna `/`
 - Msze Święte i spowiedź `/msze-swiete/`
 - Biuletyn `/biuletyn/`
-- Aktualności `/aktualnosci/`: Ogłoszenia (#ogloszenia), Nadchodzące wydarzenia
-  (#wydarzenia), Aktualności (#aktualnosci, the news items). Mass intentions are not published.
+- Aktualności `/aktualnosci/`: the news items only, newest first. No announcements,
+  events or Mass intentions.
 - Sakramenty `/sakramenty/` with one page each: `chrzest`, `bierzmowanie`,
   `eucharystia`, `pokuta`, `namaszczenie-chorych`, `malzenstwo`
 - O nas (historia) `/o-nas/`
@@ -148,10 +148,10 @@ No English pages; an "English" button in the header translates the page in place
 
 ## Feature modules
 1. Mass and confession times: homepage box + full page, both from schedule.json.
-2. Announcements: all on Aktualności, newest in full, older ones folded.
+2. (Removed by the pastor's decision: announcements; notices go into Aktualności.)
 3. Bulletin archive: one entry per week (date, title, PDF), newest first.
 4. News ("Aktualności"): three newest as cards on the homepage, all on Aktualności.
-5. Events: upcoming list on Aktualności; past events hidden at build time.
+5. (Removed by the pastor's decision: events.)
 6. Give: /wspieraj/ links out to Pushpay (button, SMS code and number, QR code), all from
    src/_data/give.json; no payment code on the site. A new QR image must be scanned to
    confirm it opens the parish's Pushpay page.

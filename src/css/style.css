@@ -143,10 +143,6 @@ main > .section:nth-of-type(even) { background: var(--blue-tint); }
 .schedule-list .time { font-weight: 700; color: var(--blue); }
 .timeline { padding-left: 1.2rem; }
 
-/* Earlier announcements (Aktualności page) */
-.earlier { border-bottom: 1px solid var(--line); padding-block: .5rem; }
-.earlier summary { cursor: pointer; font-weight: 700; color: var(--blue); min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-.earlier[open] summary { margin-bottom: .5rem; }
 
 /* Registration form shown inside the page */
 .pdf-frame { display: block; width: 100%; height: min(85vh, 70rem); min-height: 28rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }

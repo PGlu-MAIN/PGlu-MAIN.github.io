@@ -4,7 +4,7 @@ Reference for volunteer editors of the parish website. Source for the editor tra
 module. Updated in the same commit as any change that affects editing.
 
 ## How editing works
-- Editing screen: `/admin` on the website. Left menu sections: Aktualności, Aktualności – ogłoszenia, Aktualności – wydarzenia, Biuletyn, Grupy parafialne, Strony, Ustawienia.
+- Editing screen: `/admin` on the website. Left menu sections: Aktualności, Biuletyn, Grupy parafialne, Strony, Ustawienia.
 - To change something: open the section, open the entry (or press the "＋" button for a new one), change the fields, press "Opublikuj", then "Opublikuj teraz".
 - Signing in online: each editor is invited by e-mail from the DecapBridge dashboard and sets up their own login; no GitHub account is needed. Sign-in details are never shared between editors.
 - Offline demo on the laptop: the button "Zaloguj się" opens the screen without a password.
@@ -29,18 +29,6 @@ module. Updated in the same commit as any change that affects editing.
 - How to undo:
 -->
 
-### Aktualności – ogłoszenia (announcements)
-- Controls: the weekly parish announcements.
-- Appears on: the top of the Aktualności page (newest in full, older ones folded under "Wcześniejsze ogłoszenia").
-- Fields:
-  | Polish label | What to enter | Example |
-  | --- | --- | --- |
-  | Tytuł | Title of the weekly announcements | Ogłoszenia duszpasterskie, 33. niedziela zwykła |
-  | Data | Sunday the announcements are for | 15 listopada 2026 |
-  | Treść | The announcements as a list | – punkt 1 |
-- Common mistakes: a wrong date makes an older entry appear as the newest; a sample title starting with "PRZYKŁAD" left on the live site.
-- How to undo: restore the previous version from the site history, or delete the entry.
-
 ### Biuletyn (bulletins)
 - Controls: the weekly bulletin archive.
 - Appears on: page Biuletyn (all entries, newest first).
@@ -56,7 +44,7 @@ module. Updated in the same commit as any change that affects editing.
 
 ### Aktualności (news)
 - Controls: news items.
-- Appears on: the "Aktualności" part of the Aktualności page (all, newest first) and the three newest as cards on the homepage.
+- Appears on: the Aktualności page (all, newest first) and the three newest as cards on the homepage.
 - Fields:
   | Polish label | What to enter | Example |
   | --- | --- | --- |
@@ -68,19 +56,6 @@ module. Updated in the same commit as any change that affects editing.
   | Treść | Full text, shown on the Aktualności page | – |
 - Common mistakes: empty Skrót leaves an empty card; very long Skrót makes the card tall.
 - How to undo: restore the previous version from the site history, or delete the entry.
-
-### Aktualności – wydarzenia (events)
-- Controls: upcoming parish events.
-- Appears on: the "Nadchodzące wydarzenia" part of the Aktualności page, soonest first.
-- Fields:
-  | Polish label | What to enter | Example |
-  | --- | --- | --- |
-  | Tytuł | Name of the event | Rekolekcje adwentowe |
-  | Data | Day of the event | 6 grudnia 2026 |
-  | Godzina | Time, as free text | po Mszach św. |
-  | Miejsce | Place, as free text | kościół parafialny |
-- Common mistakes: wrong year in the date; expecting a past event to stay visible (events disappear after their date, after the next daily rebuild).
-- How to undo: restore the previous version from the site history; to bring back a past event, change its date.
 
 ### Grupy parafialne (groups)
 - Controls: one card per parish group.
@@ -203,3 +178,4 @@ module. Updated in the same commit as any change that affects editing.
 - 2026-12-11 – Groups – The parish council (Rada parafialna i finansowa) moved onto the Grupy parafialne page, reached by a tab at the top; its separate page and menu item are removed. Its text is still edited under Strony.
 - 2026-12-11 – Giving – The Wspieraj parafię page shows online giving (Pushpay), Text to Give and a QR code; the details are edited under Ustawienia – Wspieraj parafię – ofiary.
 - 2026-12-16 – Readings – The "Czytania na dziś" menu link now opens the daily readings calendar at mateusz.pl; the link is edited under Ustawienia – Dane parafii.
+- 2026-12-16 – Aktualności – Announcements (Ogłoszenia duszpasterskie) and upcoming events (Nadchodzące wydarzenia) are removed from the site and from /admin; the Aktualności page shows only the news items. Parish notices are now entered as Aktualności.

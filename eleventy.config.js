@@ -75,15 +75,6 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("limit", (items, n) => (Array.isArray(items) ? items.slice(0, n) : []));
 
-  // Past events are dropped at build time, so the site must be rebuilt daily.
-  eleventyConfig.addCollection("upcomingEvents", (api) => {
-    const now = new Date();
-    const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-    return api
-      .getFilteredByTag("events")
-      .filter((e) => e.date.getTime() >= today)
-      .sort((a, b) => a.date - b.date);
-  });
   eleventyConfig.addCollection("groupsSorted", (api) =>
     // A group without a number goes last instead of breaking the order.
     api.getFilteredByTag("groups").sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
