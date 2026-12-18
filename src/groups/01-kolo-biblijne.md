@@ -1,8 +1,8 @@
 ---
-title: "Koło Biblijne"
+title: Koło Biblijne
 order: 1
-meeting: "soboty 11:00–1:00, dom „Pod Aniołami”"
+meeting: soboty 11:00 AM–1:00PM, dom „Pod Aniołami”
 contact: ""
-check: "brak osoby kontaktowej"
+check: ""
 ---
 Działa od 2009 roku. Studium Pisma Świętego.
