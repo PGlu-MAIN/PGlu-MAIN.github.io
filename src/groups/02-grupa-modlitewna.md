@@ -1,8 +1,8 @@
 ---
-title: "Grupa modlitewna p.w. Chrystusa Króla"
+title: Grupa modlitewna p.w. Chrystusa Króla
 order: 2
-meeting: "piątki ok. 8:00 pm, po wieczornej Mszy św."
+meeting: "II i IV piątki, po wieczornej Mszy św. ok. 8:00 PM, "
 contact: ""
-check: "brak osoby kontaktowej"
+check: brak osoby kontaktowej
 ---
 Adoracja i katecheza.
